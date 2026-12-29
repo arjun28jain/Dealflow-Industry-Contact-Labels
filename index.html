@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dealflow migration: open topics</title>
+<meta name="claude:search" content="A client-facing review page for moving an old deal-tracking tool into the new Dealflow app. Two large toggles switch between the proposed industry levels and the proposed contact tags. Each topic ends with what is not clear yet, with buttons that open the full lists. In the list of level names, clicking a number shows the companies under it. Hovering over or tapping an item shows a short explanation. Looks like a crisp maroon-and-white migration brief.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141113);--ink:light-dark(#19161a,#f3eff1);--mute:light-dark(#5e595d,#aca4a9);--m:light-dark(#8b1e3f,#e68ba5);--on:light-dark(#fff,#1b0d13);--soft:light-dark(#faf6f7,#1e191c);--rule:light-dark(#e2dcdf,#362f33);--line:light-dark(#cbc3c7,#51474d);--hint:light-dark(#a0969b,#7d7278);--band:light-dark(#8b1e3f,#4d1129);--deep:light-dark(#6d1430,#360a1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.012em;line-height:1.12;margin:0;text-wrap:balance}
+h2{font-size:clamp(24px,2.6vw,29px)}h3{font-size:16.5px;font-weight:600;line-height:1.35;margin:0}b,strong{font-weight:600}
+.band{padding:52px max(5vw,16px)}.wrap{max-width:1040px;margin-inline:auto}
+.sec+.sec{border-top:1px solid var(--rule)}
+.lede{color:var(--mute);margin:10px 0 0;font-size:15px;text-wrap:pretty}
+.fn{margin:18px 0 0;font-size:14px;color:var(--mute)}
+.tt{cursor:help}.tt:focus-visible,button:focus-visible{outline:2px solid var(--m);outline-offset:2px}
+.nw{white-space:nowrap}
+.nw::after{content:"";display:inline-block;width:14px;height:14px;margin-left:7px;vertical-align:-1.5px;background:var(--hint);-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23000' stroke-width='1.2'%3E%3Ccircle cx='7' cy='7' r='6.2'/%3E%3Cpath d='M7 6.3v3.9' stroke-linecap='round'/%3E%3Ccircle cx='7' cy='4' r='.8' fill='%23000' stroke='none'/%3E%3C/svg%3E")}
+.tt:hover .nw::after,.tt:focus-visible .nw::after{background:var(--m)}
+.tag{display:inline-block;padding:0 6px;border:1px solid currentColor;border-radius:3px;font-size:12px;font-weight:600;line-height:1.45}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--band);color:#fff;padding-block:38px 24px}
+.top h1{font-size:clamp(28px,3.5vw,40px)}
+.top p.sub{margin:10px 0 0;font-size:16px;color:#f7e3e9;text-wrap:balance}
+.sw{position:sticky;top:0;z-index:20;background:var(--band);padding:6px max(5vw,16px) 0}
+.sw .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}
+.sw button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:14px;align-items:center;text-align:left;min-height:60px;padding:9px 20px 9px 18px;border:1px solid rgb(255 255 255/.38);border-bottom:0;border-radius:6px 6px 0 0;background:var(--deep);color:#fff;font:600 16.5px/1.25 Inter,Arial,sans-serif;cursor:pointer;transition:background-color .15s}
+.sw button::after{content:"";width:8px;height:8px;border:solid #fff;border-width:2px 2px 0 0;rotate:45deg}
+.sw button:hover{background:color-mix(in srgb,var(--deep) 82%,#fff)}
+.sw button:focus-visible{outline-color:#fff;outline-offset:-5px}
+.sw b{font:600 29px/1 "Source Serif 4",Georgia,serif}
+.sw small{display:block;margin-top:1px;font-size:13.5px;font-weight:400;color:#f3d9e1}
+.sw button[aria-selected=true]{min-height:66px;background:var(--bg);border-color:var(--bg);color:var(--ink);cursor:default}
+.sw button[aria-selected=true]::after{visibility:hidden}
+.sw button[aria-selected=true] b{color:var(--m)}.sw button[aria-selected=true] small{color:var(--mute)}
+.sw button[aria-selected=true]:focus-visible{outline-color:var(--m)}
+@media(max-width:560px){
+ .sw .wrap{gap:6px}.sw button,.sw button[aria-selected=true]{grid-template-columns:auto minmax(0,1fr);column-gap:9px;min-height:54px;padding:8px 10px;font-size:15px}
+ .sw b{font-size:24px}.sw small,.sw button::after{display:none}
+}
+</style>
+<header class="band top">
+ <div class="wrap">
+  <h1>Industry levels and contact tags</h1>
+  <p class="sub">What we propose after studying the full export.</p>
+ </div>
+</header>
+<nav class="sw" aria-label="Topics"><div class="wrap" role="tablist" id="sw">
+ <button type="button" role="tab" id="t-industry" aria-controls="p-industry" aria-selected="true"><b>1</b><span>Industry levels<small>L1 › L2 › L3 for every company</small></span></button>
+ <button type="button" role="tab" id="t-contacts" aria-controls="p-contacts" aria-selected="false" tabindex="-1"><b>2</b><span>Contact tags<small>Who they are, and why they came</small></span></button>
+</div></nav>
+
+<style>
+.lad{display:grid;grid-template-columns:7.6em repeat(var(--n),minmax(0,1fr));gap:10px 14px;margin-top:28px;align-items:stretch}
+.rl{align-self:center;font-size:14px;font-weight:500;color:var(--mute);line-height:1.3}
+.code,.why{display:grid;place-items:center;padding:10px 14px;border:1px solid var(--line);border-radius:5px;text-align:center;line-height:1.3}
+.code{min-height:52px;font-size:17px;font-weight:600}
+.why{min-height:62px;font-size:15px;font-weight:500}
+.dn{justify-self:center;width:11px;height:18px;fill:none;stroke:var(--m);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.lvl{position:relative;display:grid;place-content:center;justify-items:center;gap:3px;min-height:76px;padding:12px 10px;border-radius:5px;background:var(--m);color:var(--on);text-align:center;transition:background-color .12s}
+.lvl:hover{background:color-mix(in srgb,var(--m) 88%,var(--ink))}.code:hover{border-color:var(--m)}
+.lvl b{font-size:17px;line-height:1.25}.lvl small{font-size:13.5px;line-height:1.3;opacity:.9}
+.lvl .tag{position:absolute;top:-10px;right:9px;background:var(--bg);color:var(--m)}
+.map{width:100%;border-collapse:collapse;margin-top:28px;font-size:15.5px}
+.map th{text-align:left;font-size:13.5px;font-weight:500;color:var(--mute);padding:8px 20px 11px 0;border-bottom:1px solid var(--ink);vertical-align:bottom}
+.map td{padding:14px 20px 14px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.map th:last-child,.map td:last-child{padding-right:0}
+.map tr.tt:hover td{background:var(--soft)}
+.map tr.tt:hover td:first-child{box-shadow:-12px 0 0 var(--soft)}.map tr.tt:hover td:last-child{box-shadow:12px 0 0 var(--soft)}
+.map .o{font-weight:600}.map .h{color:var(--mute)}
+.map .n b{color:var(--m)}.map .n i{font-style:normal;color:var(--mute);padding-inline:4px}
+.sure{white-space:nowrap;font-weight:500}
+.sure::before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;vertical-align:.5px;background:var(--ink)}
+.sure.l::before{background:none;box-shadow:inset 0 0 0 1.75px var(--ink)}
+.sure.x{color:var(--m)}.sure.x::before{background:var(--m)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.tabs button{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 13px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);font:500 14.5px Inter,Arial,sans-serif;cursor:pointer;transition:border-color .12s}
+.tabs button span{font-weight:600;color:var(--m);font-variant-numeric:tabular-nums}
+.tabs button:hover{border-color:var(--m)}
+.tabs button[aria-selected=true]{background:var(--m);border-color:var(--m);color:var(--on)}
+.tabs .tag{color:var(--m)}.tabs button[aria-selected=true]>*{color:inherit}
+.pdesc{margin:22px 0 0;font-size:15.5px;color:var(--mute)}
+.tiles{list-style:none;margin:16px 0 0;padding:0 1px 1px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tile{margin:0 -1px -1px 0;padding:18px 20px 19px;border:1px solid var(--rule);transition:background-color .12s}
+.tile:hover{background:var(--soft)}
+.tile .n{display:flex;justify-content:space-between;gap:12px;margin-bottom:9px;font-size:15.5px;font-weight:600;line-height:1.35}
+.tile .n i{font-style:normal;color:var(--m);font-variant-numeric:tabular-nums}
+.tile p{display:flex;justify-content:space-between;gap:12px;margin:5px 0 0;font-size:14px;line-height:1.4;color:var(--mute)}
+.tile p span:last-child{font-variant-numeric:tabular-nums}.tile .n i,.tile p span:last-child{flex:none}
+.ask{background:var(--band);color:#fff}
+.ask .lede{color:#f7e3e9}
+.cards{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cards li{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0;background:var(--bg);color:var(--ink);border-radius:6px}
+.cards .w{padding:22px 24px 18px}
+.cards .y{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;align-items:start;padding:18px 24px 20px;border-top:1px solid var(--rule)}
+.cards .big{font:600 34px/1 "Source Serif 4",Georgia,serif;letter-spacing:-.01em;color:var(--m)}
+.cards .big small{margin-left:8px;font:500 14px Inter,Arial,sans-serif;letter-spacing:0;color:var(--mute)}
+.cards h3{margin-top:11px}
+.cards p{margin:6px 0 0;font-size:15px;line-height:1.5;text-wrap:pretty}
+.cards .you{margin:0;font-weight:600}
+.cards .you span{display:block;margin-bottom:3px;font-size:13.5px;font-weight:500;color:var(--m)}
+.cards li:last-child:nth-child(odd){grid-column:1/-1;grid-row:auto;grid-template-rows:none;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cards li:last-child:nth-child(odd) .y{align-items:center;border-top:0;border-left:1px solid var(--rule)}
+.cards .see{align-self:end}.cards li:last-child:nth-child(odd) .see{align-self:center}
+.see{min-height:40px;padding:0 16px;border:0;border-radius:5px;background:var(--m);color:var(--on);font:600 14.5px Inter,Arial,sans-serif;white-space:nowrap;cursor:pointer;transition:background-color .12s}
+.see:hover{background:color-mix(in srgb,var(--m) 84%,var(--ink))}
+.nx{margin-top:26px}
+.nx button{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:1px solid rgb(255 255 255/.65);border-radius:5px;background:transparent;color:#fff;font:600 15px Inter,Arial,sans-serif;cursor:pointer;transition:background-color .12s,color .12s}
+.nx svg{width:15px;height:10px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.nx button:hover{background:#fff;color:#8b1e3f}.nx button:focus-visible{outline-color:#fff}
+.dlg{width:min(780px,calc(100vw - 24px));max-height:min(86vh,820px);padding:0;border:0;border-radius:8px;background:var(--bg);color:var(--ink);overflow:hidden;box-shadow:0 16px 48px rgb(0 0 0/.28)}
+.dlg[open]{display:flex;flex-direction:column}.dlg::backdrop{background:rgb(25 10 16/.58)}
+.dlg header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:22px 26px 18px;border-bottom:1px solid var(--line)}
+.dlg h2{font-size:23px}.dlg header p{margin:6px 0 0;font-size:14.5px;color:var(--mute)}
+.dlg header button{flex:none;min-height:40px;padding:0 15px;border:1px solid var(--line);border-radius:5px;background:transparent;color:inherit;font:600 14.5px Inter,Arial,sans-serif;cursor:pointer}
+.dlg header button:hover{border-color:var(--m);color:var(--m)}
+.dlg .body{overflow-y:auto;padding:4px 26px 22px;outline:0}
+.dlg ul{list-style:none;margin:0;padding:0;font-size:15px;line-height:1.4}
+.dlg li{border-bottom:1px solid var(--rule)}
+.dlg .cols{columns:3 180px;column-gap:24px;padding-top:4px}.dlg .cols li{break-inside:avoid;padding:9px 0;font-weight:500}
+.dlg .rows li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:2px 24px;padding:11px 0}
+.dlg .rows span{color:var(--mute)}
+.dlg h3{position:sticky;top:-4px;padding:20px 0 9px;border-bottom:1px solid var(--line);background:var(--bg);color:var(--m);font-size:15px}
+.dlg .body{overflow-anchor:none}
+.lv>li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 28px;padding:9px 0}
+.ct{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;width:100%;min-height:30px;padding:4px 0;border:0;background:none;color:inherit;font:inherit;line-height:22px;text-align:left;cursor:pointer}
+.lv>li>.ct{font-weight:600}.lv div .ct{color:var(--mute)}
+.ct i{flex:none;min-width:34px;padding:0 7px;border:1px solid var(--line);border-radius:4px;color:var(--m);font-size:13.5px;font-style:normal;font-weight:600;line-height:20px;text-align:center;font-variant-numeric:tabular-nums;transition:background-color .12s,border-color .12s}
+.lv .ct:hover,.lv .ct[aria-expanded=true]{color:var(--ink)}.ct:hover i{border-color:var(--m);background:var(--soft)}
+.ct[aria-expanded=true] i{background:var(--m);border-color:var(--m);color:var(--on)}
+.dlg h3 .ct{display:inline-flex;width:auto;min-height:0;padding:0}
+.co{grid-column:1/-1;margin:7px 0 6px;padding:15px 18px 17px;border:1px solid var(--rule);border-radius:5px;background:var(--soft)}
+h3+.co{margin:14px 0}
+.co p,.co h4{margin:0;font-size:15px;font-weight:600;line-height:1.4}
+.co span{margin-left:8px;color:var(--mute);font-size:14px;font-weight:400}
+.co h4{margin-top:15px;color:var(--m);font-size:14.5px}
+.dlg .co ul{columns:3 165px;column-gap:24px;margin-top:6px;font-size:14.5px}
+.dlg .co li{padding:3px 0;border:0;break-inside:avoid;overflow-wrap:anywhere}
+@media(pointer:coarse){.tabs button,.cards .see,.dlg header button{min-height:44px}.lv .ct{min-height:44px;padding:11px 0}.dlg section>h3{padding:4px 0 2px}.dlg h3 .ct{min-height:44px;align-items:center}}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .cards{grid-template-columns:minmax(0,1fr)}
+ .cards li,.cards li:last-child:nth-child(odd){grid-row:auto;grid-template-rows:none;grid-template-columns:minmax(0,1fr)}
+ .cards li:last-child:nth-child(odd) .y{border-top:1px solid var(--rule);border-left:0}
+}
+@media(max-width:720px){
+ .lad.up{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:11px 10px}
+ .lad.up .rl,.lad.up .dn{display:none}
+ .lad.up .lvl{grid-column:1}.lad.up .why{grid-column:2}
+ .lad.up>*{grid-row:var(--r)}
+ .map thead{display:none}
+ .map tr{display:grid;gap:4px;padding:15px 0;border-bottom:1px solid var(--rule)}
+ .map tbody tr:first-child{border-top:1px solid var(--ink)}
+ .map td{border:0;padding:0}.map tr.tt:hover td{background:none;box-shadow:none!important}
+
+ #crules tr{grid-template-columns:minmax(0,1fr) auto;column-gap:16px}#crules td:first-child{grid-column:1/-1}
+ .map td[data-l]::before{content:attr(data-l) ": ";color:var(--mute);font-weight:400;font-size:14.5px}
+}
+@media(max-width:560px){
+ .band{padding-block:40px}.top{padding-block:28px 18px}
+ .tiles{grid-template-columns:minmax(0,1fr)}.tile{padding:16px 18px 17px}
+ .lad.ind{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .lad.ind .rl{grid-column:1/-1}.lad.ind .sp{display:none}
+ .lad.ind .lvl{padding-inline:6px}.lad.ind .lvl b{font-size:15.5px}
+ .cards .w,.cards .y{padding-inline:20px}.cards .y{grid-template-columns:minmax(0,1fr)}.see{justify-self:start;min-height:44px}
+ .dlg header{padding:18px 18px 15px}.dlg .body{padding:4px 18px 18px}.dlg .rows li,.lv>li{grid-template-columns:minmax(0,1fr)}.co{padding:13px 14px 15px}
+}
+</style>
+<main>
+
+<!-- 1 · INDUSTRY -->
+<div role="tabpanel" id="p-industry" aria-labelledby="t-industry">
+<section class="band sec"><div class="wrap">
+ <h2>One industry becomes three levels</h2>
+ <p class="lede">Old Dealflow has one industry per deal. The new Dealflow has three, each narrower than the last. Hover over or tap anything to see what it means.</p>
+ <div class="lad ind" style="--n:3" id="iladder"></div>
+ <table class="map"><thead><tr><th>If the company is…</th><th>Old Dealflow may say</th><th>We place it at L1 › L2 › L3</th></tr></thead><tbody id="irules"></tbody></table>
+</div></section>
+<section class="band sec"><div class="wrap">
+ <h2>Proposed Industry Levels</h2>
+ <p class="lede">16 sectors, 111 product groups and 228 product types. Pick a sector to see what is inside. Numbers are companies.</p>
+ <div class="tabs" role="tablist" aria-label="Sectors" id="itabs"></div>
+ <div id="ipanel" role="tabpanel"></div>
+</div></section>
+<section class="band ask"><div class="wrap">
+ <h2>What isn’t clear yet</h2>
+ <p class="lede">Out of 3,016 companies, 2,884 are placed with confidence. These need your input.</p>
+ <ul class="cards">
+  <li><div class="w"><div class="big">45<small>companies</small></div><h3>Nothing says what they do</h3><p>Old Dealflow has the name, but no description, industry or note we can use. They have no industry for now.</p></div><div class="y"><p class="you"><span>From you</span>What does each one do? One line is enough.</p><button type="button" class="see" data-list="need">See the 45 companies</button></div></li>
+  <li><div class="w"><div class="big">87<small>companies</small></div><h3>Placed, but worth a quick look</h3><p>About half have a description of only a word or two. Most of the others have none, so we used the name, notes, tags or old industry.</p></div><div class="y"><p class="you"><span>From you</span>Please check if any of these need changes to their labels.</p><button type="button" class="see" data-list="check">See the 87 companies</button></div></li>
+  <li><div class="w"><div class="big">111 + 228<small>names</small></div><h3>The L2 and L3 names are ours</h3><p>We wrote them after reading what each company does. They become the options your team picks from on every new deal.</p></div><div class="y"><p class="you"><span>From you</span>Are these good to go, or are any changes required?</p><button type="button" class="see" data-list="names">See all the names</button></div></li>
+ </ul>
+ <div class="nx"><button type="button" data-go="contacts">Next: Contact tags<svg viewBox="0 0 15 10" aria-hidden="true"><path d="M1 5h12.5M10 1l4 4-4 4"/></svg></button></div>
+</div></section>
+</div>
+
+<!-- 2 · CONTACTS -->
+<div role="tabpanel" id="p-contacts" aria-labelledby="t-contacts" hidden>
+<section class="band sec"><div class="wrap">
+ <h2>Four tags, and why each one reaches out</h2>
+ <p class="lede">Every contact gets one tag. The reason they came follows from it. Hover over or tap a tag to see who it covers.</p>
+ <div class="lad up" style="--n:4" id="cladder"></div>
+ <p class="fn">4,252 contacts in all. Someone who came with two companies is counted twice.</p>
+</div></section>
+<section class="band sec"><div class="wrap">
+ <h2>How we tell who is who</h2>
+ <p class="lede">We look at the email address first, then at what Old Dealflow says about the person, then at how the deal came in.</p>
+ <table class="map"><thead><tr><th>What we see</th><th>Tag</th><th>How sure</th></tr></thead><tbody id="crules"></tbody></table>
+ <p class="fn">The same check can tag people on new deals that arrive by email.</p>
+</div></section>
+<section class="band ask"><div class="wrap">
+ <h2>What isn’t clear yet</h2>
+ <p class="lede">3,738 of the 4,252 contacts are tagged with confidence. These need your input.</p>
+ <ul class="cards">
+  <li><div class="w"><div class="big">154<small>contacts</small></div><h3>We can’t tell who they are</h3><p>73 have only a personal email address, 59 have a work address we couldn’t place, and 22 have no email. Nothing else on the deal says who they are.</p></div><div class="y"><p class="you"><span>From you</span>Shall we put them into a new “Unknown” tag, or not give them any tag at all?</p><button type="button" class="see" data-list="unknown">See the 154 contacts</button></div></li>
+  <li><div class="w"><div class="big">360<small>contacts</small></div><h3>Tagged, but less certain</h3><p>For most of them the email names no firm, so we went by how the deal came in. For example, someone who wrote in directly is tagged Founder.</p></div><div class="y"><p class="you"><span>From you</span>Is this criteria of tagging fine, or should these stay untagged?</p><button type="button" class="see" data-list="likely">See the 360 contacts</button></div></li>
+ </ul>
+ <div class="nx"><button type="button" data-go="industry"><svg viewBox="0 0 15 10" aria-hidden="true"><path d="M14 5H1.5M5 1 1 5l4 4"/></svg>Back to Industry levels</button></div>
+</div></section>
+</div>
+
+</main>
+
+<footer class="band" style="padding-block:22px"><div class="wrap" style="font-size:13.5px;color:var(--mute)">Prepared for RPSG Capital Ventures · December 2026 · The company and contact lists are in the proposal workbook.</div></footer>
+
+<style>
+.tip{position:fixed;z-index:50;left:0;top:0;display:none;width:max-content;max-width:min(330px,calc(100vw - 24px));padding:9px 13px 10px;border-radius:5px;background:var(--ink);color:var(--bg);box-shadow:0 6px 20px rgb(0 0 0/.2);pointer-events:none;font-size:14px;line-height:1.45;text-wrap:pretty}
+.tip.on{display:block}
+.tip b{display:block;margin-bottom:1px}
+</style>
+<dialog class="dlg" id="dlg" aria-labelledby="dlgT"><header><div><h2 id="dlgT"></h2><p id="dlgS"></p></div><button type="button" id="dlgX">Close</button></header><div class="body" id="dlgB" tabindex="-1"></div></dialog>
+<div class="tip" id="tip" role="tooltip"><b id="tipT"></b><span id="tipB"></span></div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const q=s=>esc(s).replace(/&#39;/g,"’").replace(/&quot;(.*?)&quot;/g,"“$1”");
+const mk=s=>{const w=q(s).split(" "),z=w.pop();return `${w.join(" ")} <span class="nw">${z}</span>`}; /* keeps the info mark with the last word */
+const DN=`<svg class="dn" viewBox="0 0 11 18" aria-hidden="true"><path d="M5.5 1v15M1.5 12l4 4 4-4"/></svg>`;
+const T=(title,body,cls,inner,tag="div",st="")=>`<${tag} class="tt ${cls||""}" tabindex="0"${st?` style="${st}"`:""} data-tt="${q(title)}" data-tb="${q(body)}">${inner}</${tag}>`;
+
+/* ---------- 1 · industry ---------- */
+/* TREE: [L1, companies, what it covers, new?, [[L2, companies, what goes here, [[L3, companies, [the company names]]]]]] */
+const TREE=[
+ ["Food", 511, "Packaged food and fresh produce that people eat. A restaurant is a service, so it sits under Consumer Services.", 0, [
+  ["Snacks", 96, "Packaged snacks such as chips, namkeen, makhana and snack bars.", [
+   ["Other snacks", 39, ["Acai Theory", "Dip Foods", "Edibliss", "Evolve Snacks", "Feedsco", "Food Memories", "Frunchy's", "Gaon Ka Khana", "GoDesi", "Happilo", "Happy Roots", "Health Sutra", "Hello-Green", "Indian Snack House", "Keeros", "Khari Foods", "Ledikeni", "Maa Jogmaya", "Mazzedar", "Moms Made", "Nourishables", "Nutrisnacksbox", "Oveo Snacks", "Poshtick", "Project Snack", "Rev Snacks", "Roasty Tasty", "SACRED FOODS PRIVATE LIMITED", "shemade", "Snacked", "Snackible", "Snaximum", "SupaFood + Hoi Foods", "Tastilo", "TBH", "The Malwa Story", "TheWowBox", "To Be Healthy - TBH", "Waffle House"]],
+   ["Healthy snacks and bars", 30, ["BRB Chips", "Calibar", "DIY Foodlabs", "Eat Anytime", "Eat Better Co", "Eighty20", "FitFeast", "Fitfire- Nutri Binge", "Flat Tummies", "Greater Goods", "Haldvita", "Healthy Master", "Hungry Foal", "Mojobars", "MOM", "nut nut", "Nutty Fox", "Phab", "Plant Power", "RISE", "Snackiva", "Springg Foods", "Sprinng Foods", "Stroom", "TeinPro", "The Lean Snack", "total Snacc", "WABS (DNALIFE)", "wow laddus", "Zenbar"]],
+   ["Chips, namkeen and savoury snacks", 15, ["banner & Co", "Caloreal Foods Pvt Ltd", "Desi VDesi", "Forbidden Foods", "Jagdish Snacks", "Kettle Studio", "Let's Try", "Munchhonn", "Pling Foods", "Priniti Foods", "Snackwise", "SuperYou", "Sweet Karam Coffee", "Tagz Chips", "WhyFryy"]],
+   ["Popcorn and makhana", 12, ["4700BC", "BatcavesPopcorn", "Healthy Cravings", "LightBite Foods (Slap popcorn)", "Oh! Makhana", "Planet Popcorn", "POPMAN", "Roast Health Foods", "Sattviko", "Taali Foods", "The Crunch Box", "The Theatre project"]]]],
+  ["Healthy and Diet Food", 49, "Organic, diabetic-friendly, keto and other health foods. Powders, capsules and gummies taken for health are under Health.", [
+   ["Organic and natural foods", 25, ["Amrosia", "Anveshan", "Delight Foods", "Diet Delite", "Earthly Tales", "Habbit Health", "Happyhealthyme", "Ketofy", "Kiwi Kisan Window", "MeraKisaan", "My LokalMarket", "Naturally Yours", "Naturobell", "Nourish You", "NutriOrg", "Organic Mandya", "Phalada Agro", "Phalada Pure and Sure", "Place of Origin", "Pure and Sure", "Safe Foods Inc", "The Coco Factory", "The State Plate", "Thotful", "Two Brothers"]],
+   ["Functional and health foods", 21, ["Asli for India", "coco factory", "Earthy Tales", "Grabenord", "Guiltfree", "Habit Health", "HariBol", "Khao Project", "Koh! Foods", "Minimal Foods Pvt Ltd", "Naario", "Nuskha Kitchen", "O4H", "Prabhuti Enterprises Pvt. Ltd", "Prot", "Ruokamill", "Shophop", "The Healthy Company", "Urban Platter", "Vegan Dukaan", "Wheybetter Foods"]],
+   ["Diabetic, keto and low-sugar food", 3, ["Lo Foods", "Nutrisum", "Zoe Detox"]]]],
+  ["Chocolate and Candy", 43, "Chocolate, candy and confectionery.", [
+   ["Chocolate", 32, ["All Things", "Ambriona Chocolates", "Awsum", "Beyond the Sugar", "Bogatchi", "Caim by Arelang", "ChocoCraft", "Chocodusk", "Chocolate & Me", "Cococart", "Darkins Chocolate", "Decadenz", "Ditch the Guilt", "Kandee", "LipLock Chocolates", "Luca (Chocolates)", "LuvIt (GCPPL)", "Manam Chocolate", "Mason and Co", "MyChoco", "Mystik", "Narciss", "Naviluna", "Oh Fudge!", "Pascati", "Procoa Industries LLP", "Pure Temptation", "Regal Chocolates", "Royal Beans", "Snowlan Epicure", "Soothys", "Zoroy"]],
+   ["Candy and confectionery", 11, ["DNS Global Foods", "Fluffy Tubs", "Fulva", "Loyka", "More Candy", "Niblerzz", "Nova Nova", "Oxbow", "The Better Label", "Toffee Doodle", "V Stick"]]]],
+  ["Ready to Eat and Cook", 38, "Ready meals, meal kits, cooking mixes, noodles and pasta.", [
+   ["Ready meals and mixes", 32, ["Ambrosia Frozen", "Archana's Kitchen", "Being Chef", "Cheflink", "CHEFS UNITED", "Chonky", "Cogent Foods", "Curry Chief", "CurryIt", "Diced", "Eat with Better", "Fingerlix", "FlixMeal", "Freshcon", "Freshplate", "InstaDiet", "Kara Foods", "Keerai Kadai", "Lunchly", "Miraya", "Nature Rich Foods", "Naturik", "NUTY", "Prepd", "Pro Dough", "Prod", "Proti", "SoupX", "Swiss Naturen (Chatha Foods)", "Symbiate", "The Dessert Company", "Tulua Foods"]],
+   ["Noodles and pasta", 6, ["Gimi Michi", "Lazi Foods", "SuperFood Factory", "TreeVeda", "WickedGud", "Yu Food Labs"]]]],
+  ["Fresh Produce", 32, "Fruits and vegetables, including hydroponic and exotic produce.", [
+   ["Vegetables and daily produce", 17, ["4amFresh", "Atomaday", "Crofarm", "Farm Fresh Zone", "FnV", "Fraazo", "Fresh2all", "Go4Fresh", "Handpickd (fka Sorted)", "Kisan Konnect", "Mr Karrot", "Organic Shastra", "Origin", "Orinko", "Tokri", "Yours Freshly", "Zama"]],
+   ["Fruits", 8, ["Avocult", "Fresh From Farm (F3)", "fruitoholics", "Frut", "Mango Point", "PureCrop", "Syetica Fruitica", "Yogi's"]],
+   ["Hydroponic and exotic produce", 7, ["Ekam ultra farms", "Farmogo", "FreshFromFarm", "Gourmet Garden", "Kaze Living", "Only Hydroponics", "UrbanKisaan"]]]],
+  ["Staples", 32, "Everyday cooking basics: flour, rice, pulses, oils, ghee and sugar.", [
+   ["Flour, rice, pulses and millets", 24, ["10on10 foods", "Arya Farms", "Chandigarh Roller Flour Mills Pvt Ltd", "Diat Agro Holding Pvt. Ltd", "Floroyo", "Flourpicker", "FlourWorks", "Greenday", "HOAC Foods", "Just Organik", "MadMix", "Millet Amma", "Millet Bowl Food Products Pvt. Ltd", "Millet Capital", "MilletBowl", "Mitra", "Organic Farmers - Ardy Foods", "Origgo", "Praakritik", "Sugar Watchers", "The Better Flour", "True Story", "TruFarm Foods", "TWF Flours"]],
+   ["Oils and ghee", 5, ["HOUSE OF PRAKRUTHI", "Indic Wisdom", "VerdeVita Health", "Wagga Wagga", "Zukoo"]],
+   ["Sugar and sweeteners", 3, ["Steviatech", "Sweet Change", "Zevic"]]]],
+  ["Bakery", 29, "Bread, cookies, cakes and brownies.", [
+   ["Cakes, brownies and desserts", 18, ["Cherry On A Take", "Cocosutra", "Creme Castle", "Dessert Rose", "Feel Mighty", "Just Breads", "Kuppies", "Madulf", "Modge by Land of Cakes", "Mr. Moustache's Cakes", "O cakes", "Ooros", "Plattered", "Playola", "Scoopski", "Serapheena", "The Bakers Dozen", "V.M Bakery"]],
+   ["Bread, cookies and biscuits", 11, ["Apsara Biscuits", "Aubree", "Kingdom of Good Food LLP", "Lluvia Bakery", "Lovely Bake Studio", "Mia&J", "Mo's Bakery", "Momkhatai", "The Bread Company", "The Cinnamon Kitchen", "Tiny Bakers"]]]],
+  ["Sauces and Condiments", 29, "Sauces, dips, dressings, pickles, chutneys and pastes.", [
+   ["Sauces, dips and dressings", 21, ["All That Dips", "Boombay", "BUN MASKA HOSPITALITY PVT LTD", "Ceres Foods", "Daamya Foods", "El Diablo Sauces", "Fric Bergen", "GMC Corp Place Holder", "Gourmet Jar", "Impresso", "Kaatil", "Kalchi", "Master chow", "Naagin", "Naagin Sauces", "Native Tongue", "Nomad Food Project", "Spice Story", "The Little farm", "TVC Health", "Wingreens"]],
+   ["Pickles, chutneys and pastes", 8, ["Aamra", "Biji Da Achar", "Bountiful Foods", "Damya Foods", "Funk Food", "Goosebump Pickles", "Jha Ji Store", "The Ooragai Originals"]]]],
+  ["Breakfast and Spreads", 28, "Cereals, oats, muesli, peanut butter and honey.", [
+   ["Cereals, oats and muesli", 19, ["Alpino", "By Nature", "Fespro", "Gladful", "Goatlife", "Gouri's Goodies", "HealthSootra", "Inner Being", "Kilobeaters", "Monsoon Harvest", "Nutty Yogi", "Sattva Gourmet", "Sirimiri", "Slurrp Farm", "Snack Amor", "Soulfull", "True Elements", "TruNative", "Wimwi Foods"]],
+   ["Peanut butter, honey and spreads", 9, ["Alpino Foods", "Alpino Health Foods", "Beelicious", "ButterNut Co", "Happy Jars", "Honey Twigs", "OPIN", "Pandan House", "Tasha & Girl"]]]],
+  ["Dairy and Eggs", 27, "Milk, cheese, butter and eggs. Milkshakes and plant milks are under Drinks.", [
+   ["Milk and milk products", 20, ["Aadvik Foods", "Alepa", "Barosi", "D2C Milk", "Desi Farms", "Doodhvale", "Doodhwala", "Doozy Happy Nature", "Farm Creme", "Frubon", "Humpy Farms", "Kubauli", "Milkco", "Native Milk", "NextGen Dairy", "Nutrimoo", "Sain Milks", "SidsFarm", "Talegaon Farms", "Uzhavarbumi"]],
+   ["Cheese and butter", 4, ["Cremeitalia", "Mo's Superfoods", "Mooz Cheese", "Spotted Cow"]],
+   ["Eggs", 3, ["Henfruit", "yellows and whites", "ZEGGSS"]]]],
+  ["Meat and Seafood", 22, "Meat, poultry and seafood, sold online or in shops.", [
+   ["Meat, poultry and seafood", 22, ["Apex Foods", "Chevon", "chopserve", "e-Halal Box", "EcoMeat", "Eggoz", "Every Piece Meat", "Fipola", "Fishmongers", "Good to Go Store", "Gr8 Foodz", "Let'sMeat", "Leyton", "Maas market", "Mariterro", "Meat and more", "Meatigo", "Orvana Foods", "Silver Blade Foods Private Limited", "TenderCuts", "Tenera Fresh", "Zappfresh"]]]],
+  ["Ice Cream and Desserts", 16, "Ice cream, popsicles and frozen desserts, including low-calorie ones.", [
+   ["Ice cream and frozen desserts", 11, ["Amadora Gourmet Ice Cream & Sorbet", "Desserts On The Go", "Go Zero", "Jarlie", "Keventers", "Mama Mia", "Mamma Mia", "Meetha Pitara", "Papacream", "Skippi Ice Pops", "Takehomechef"]],
+   ["Healthy and low-calorie ice cream", 5, ["Artinci", "Get-A-Way", "NOTO", "Noto Icecream", "Vegan Bites"]]]],
+  ["Baby and Kids Food", 15, "Food and snacks made for babies and children.", [
+   ["Kids snacks and nutrition", 8, ["Feed Smart", "FruBites", "Kaidoo Kid", "Lil Goodness", "Smart Cookie", "Timios", "Troovy", "TruVitals"]],
+   ["Baby food", 7, ["Baby Staples", "Bebe Burp", "ByGrandma", "Early Foods", "Happibo", "Kinder Canteen", "The Mumum Co"]]]],
+  ["Spices and Masalas", 13, "Spices and masala mixes.", [
+   ["Spices and masalas", 13, ["A1 Choice Food", "Adukale", "Bhoj Masale", "Crista Spices", "FIDAH FOODS International", "GM Foods", "Laajawab", "Nita Mehta Foods", "Sawai Masale", "SNN Foods", "Sparsh Foods", "The Manduva Project", "Zoff Spices"]]]],
+  ["Plant-based Protein", 10, "Mock meat and egg alternatives made from plants.", [
+   ["Meat and egg alternatives", 10, ["Evolved foods", "Good Dot", "Hello Tempayy", "Novolutions", "Plow Foods", "Protein Pantry", "Shaka Harry", "Taste Heal", "Veganta", "Wakao Foods"]]]],
+  ["Dry Fruits and Nuts", 8, "Nuts, dry fruits and seeds, plain or flavoured.", [
+   ["Dry fruits, nuts and seeds", 8, ["ASHBAN IMPEX PRIVATE LIMITED", "BeanTree Foods", "Fabbox", "Farmley", "MDC ( Madras dry fruit company)", "Sao Foods", "Siamaa's", "Sirka Foods"]]]],
+  ["Indian Sweets", 6, "Mithai and other Indian desserts.", [
+   ["Mithai and Indian desserts", 6, ["Almond House", "Crave Eatables", "Gwalia", "Healthy Mithai Co", "India Sweet House", "Scandalous Foods"]]]],
+  ["Other Food", 18, "Brands with a mixed range of food and no single main type.", [
+   ["Mixed food range", 18, ["Blingg", "Chennai Chettinad", "Fruth Foods Pvt. Ltd", "Hazbe", "Joy Spoon", "KC Foods", "Khanal foods", "Kwikfoods", "Newtreo", "NUBU", "Open Secret", "Paushtaa", "Samasta Foods", "Sif Foods", "Sonawane Foods", "Tadaa", "The Betal Leaf Co", "WayCool"]]]]]],
+ ["Consumer Services", 507, "Services that people use, rather than products they buy.", 0, [
+  ["Restaurants and Cafes", 151, "Places and kitchens that serve food: restaurants, cafes, cloud kitchens and vending. Packaged food brands are under Food.", [
+   ["Restaurants and QSR chains", 59, ["Amritsari Express", "Babai Tiffins", "Big Bang Food Tech", "Biryani Blues", "Bistro57", "British Brewing Company", "Bun Maska Chai", "Burger Farm", "Burger Singh", "Burgerama", "Burgrill", "Burma Burma", "Cafe Delhi Heights", "Chicago Pizza", "Chocolate Room", "Crust", "Danny's Fried Chicken", "Dil Foods", "Expanding Horizons", "Feast QSR", "Fig", "Foodtech Ventures", "GAON", "Good Flipping Burgers", "Gopal Jee QSR", "House of Biryan", "Jelly Belly", "Lub Lub Lebanese", "Momomia", "MOPP Foods", "Morselo", "Mumbai Pav Co", "Namastey Foods", "Obblefoods", "Petoo", "Pizza Wings", "Puchkaman", "Qwinny's", "Rail Rolls", "Rolls King", "Samosa Party", "Sandwizza", "Santosham Food", "Shawarma House", "Spice Lounge", "The Belgain Waffle", "The Belgian Fries Co", "The Bohri Kitchen", "The Chocolate Room", "The chocolate Spoon", "UDUPI CAFE", "Unify Foodworks", "Urban Khichdi", "Wah! Foods", "watershots", "Wodehouse Pizza", "WOW! Momos", "Zing Restaurants", "Zomoz"]],
+   ["Cloud kitchens and food delivery", 39, ["20 Gms Protein", "Activeat", "Basil Health", "Charcoal Eats", "Cheelizza", "Cheferd foods", "Falhari", "Food Darzee", "Foodcloud", "FoodCloyd", "Foodiverse", "FoodLooking", "Ghost Kitchens", "HomeChefs", "Hope Foods", "Kitchens", "Kwikkit", "Kytchen", "Laalsa", "Lokal Kitchen - Ghar Se Ghar Tak", "Makhani", "Masalabox Food Networks", "MummyMeals", "Nanighar", "Nino Foods", "Pakaoo", "Pune bowl Company", "Raasa Karts", "Samosa Singh", "Shero Home Food", "Speed Kitchen", "Spice Market", "StartWell", "Thrive", "Toreta", "Travelkhana", "TTSF CloudOne", "Y Foods", "Zeus FoodTech"]],
+   ["Cafes, tea and coffee chains", 37, ["8080 Coffee", "99 Pancakes", "abCoffee", "Big Mama", "Boba Bhai", "Brown Sugar", "Chaayos", "Chai Kings", "Chai Thela", "ChaiNation", "Chelvies", "Coffea", "Coffee Bond", "Coffee Chain", "Crazy Coffee", "Di Bella", "FES Cafe & Desserts", "First Coffee", "Greenr Cafe", "Grey Soul Coffee", "Harbtaru", "Harleys", "Hatti Kaapi", "Moonwalk Coffee", "Nothing Before Coffee", "Nourishing Farms", "Poetry Cafe", "Roast", "Roastery Coffee", "Tea Post", "Tea Villa Cafe", "The Coffee Project", "THEGOT HOSPITALITY", "Third Wave Coffee", "Tpot", "Trelish coffee", "Yummy Bee"]],
+   ["Vending and office food", 15, ["Cherise", "Daalchini", "Epicure Robotics", "F5", "Fresh24", "Frshly", "Gobbly", "Grubox", "NutriTap", "Project Brew", "Snackit", "The Lobby Store", "Ultraloop", "Water N Spices Foodsz Pvt Ltd", "XTC"]],
+   ["Bars and breweries", 1, ["Toit"]]]],
+  ["Online Marketplaces", 67, "Sites that sell many kinds of products, and grocery delivery. A site for one kind of product goes with that product.", [
+   ["Multi-category marketplaces", 25, ["AirBuy", "Antibrnd", "Capybaara", "Culinary Collections", "Curated Store", "Differential Edge", "Etchcraft", "GGSL", "Globlam", "Go Fig", "infy", "Kalgudi", "KindLife", "Meolaa", "My Mandi", "Mynima", "Naaptol", "NewMarketKart", "ONEarth", "OneGreen", "Plantstrong", "Project Orchid", "ShopHolix", "Smytten", "Zwende"]],
+   ["Grocery and quick delivery", 23, ["Anmasa", "Apna Mart", "AtCost.in", "Bharat Delivery", "Dus Minute", "Frendy", "Freshterra", "Grocery Factory", "Homble", "Kuik", "Living Food Company", "Modern Bazaar", "Modern Mart Cash & Carry", "Niflr", "Prestofresh", "S - Mart", "Satvacart", "Siksti", "Sodhi's Retail", "SuperK", "Tez", "Tier 2 - Q Comm", "Trice"]],
+   ["Social and live commerce", 19, ["BlueTree", "Bulbul", "Cora Health", "Coutloot", "eloelo", "Frontier", "GlowRoad", "GoBillion", "Hesa", "HYPD", "Mall91", "MYNYFY", "Red Gorillas", "ShopG", "Style Dotty", "Tazzzo", "WINDO", "Woovly", "Zaamo"]]]],
+  ["Education", 55, "Preschools, tuition, school learning and online courses.", [
+   ["Skills, languages and careers", 26, ["AcadSpace", "Artium Academy", "Board Infinity", "CBK", "Cereerana", "Eckovation", "ForeignAdmits", "Furtado School of Music", "Genleap", "Guvi", "LearnMall", "Moonpreneur", "NEET", "NTSE Online", "PlanetSpark", "QuoLab", "Skillspeed", "Spardha", "TOSG - The One School Goa", "Trigrexam", "Trinn", "True School of Music", "Tutorials point", "Utter", "Vidyakul", "WeSkill"]],
+   ["School and exam learning", 24, ["BrainGymJr", "Brainiacs", "CountingWell", "DailyGK", "Eduneb", "FotonVR", "ICRI", "Inkclick", "Intelliclass", "Kalebr", "Kidzovo", "Kutuki", "Oliveboard", "Pariksha", "ProjectVala", "Schoollink", "SmartSchool", "Testmint.ai", "TrendsGuru", "Tyootr", "Uable", "UpKraft", "Valued Epistemics", "Yocket"]],
+   ["Early childhood and preschool", 5, ["Class Monitor", "IPSAA", "Kreedo Early Childhood Solutions", "Proeves", "Raising Superstars"]]]],
+  ["Events and Entertainment", 54, "Video and content platforms, live events, weddings and play zones.", [
+   ["Video, news and content platforms", 34, ["Asiaville", "BeeHub", "Bolo Indya", "Chai Shots", "Clubr", "Cookd", "Creatoo", "Fantasia (TVOD)", "Ill People Music", "Jan Ki Baat", "Just Books", "Just For Women", "Miss Malini", "No Filter", "OberveNow", "Pocket Aces", "POPxo", "Rachnashala Productions LLP", "Secret Mountain", "SHUNYE OTT", "Songfest", "Stage", "Standard new", "SuKatha", "Sutradhar", "Taabur", "Thimblerr", "Toonsutra", "Totally Awesome", "unlu", "Vdomax", "VibeWire", "WOWX", "Wysh"]],
+   ["Weddings and event services", 13, ["BookEventz", "EBO", "Meragi", "Nojoto", "Panigrahana", "Playace.co", "Project Encore", "Tendr", "The Wedding Company", "Uniliv", "Wedease", "Wedzy", "WeTheCurators"]],
+   ["Play zones and theme parks", 7, ["Curo Verse", "Funky Monkeys", "Hopup", "Jadooz", "SkyJumper", "Snkrhood", "Tortue"]]]],
+  ["Travel and Hospitality", 42, "Hotels, villas, hostels, tours and travel booking.", [
+   ["Hotels, villas and hostels", 22, ["Brij Hotels", "DestinMe", "Elivaas", "Enoki Hospitality", "FlxHo", "goSTOPS", "Kaara", "Kroozz", "NapTapGo", "Rosakue Hospitality", "Saffron Stays", "Salt Stayz", "Soho House", "Staymaster", "The Clarks Hotels & Resorts", "The Fern", "The Social Stays", "Travatar", "Travelspice", "V Resorts", "Vista Rooms", "Zostel"]],
+   ["Trips, tours and travel booking", 20, ["Capture A Trip", "CultureTravel", "Deyor", "Door 2 Door", "First Flight", "Holiday Tribe", "Island Crew", "Joop", "mehman.ai", "NowYouKnow", "Offline by Happy Hour", "Pickyourtrail", "Project Voyage", "Skaya", "Thrillophilia", "TravClan", "Tripshelf", "TripzyGo", "Visa2Fly", "WanderOn"]]]],
+  ["Social and Community Apps", 36, "Communities, dating and matrimony, and astrology and faith apps.", [
+   ["Communities and social networks", 21, ["8club", "Amma Kadai", "BabyChakra", "Console", "Cyph", "EntNetwrk", "EventBeep", "FLOH", "Funloop", "Gurgur", "Healofy", "I am here", "Kakcho", "Mylo Family", "NbliK", "Now&Me", "Project Pixel", "VoxWeb", "Wellcure", "YLanes", "Yoda App"]],
+   ["Astrology and faith", 11, ["Astrokun", "AstroYogi", "BodhiWellness", "DevDarshan", "ImAvatar", "Prabhubhakti", "ProJyotish", "Sampatra Technologies Pvt Ltd", "Vama", "Via Veda", "Yajmaan"]],
+   ["Dating and matrimony", 4, ["Ador", "Flutrr", "Milne Se Pehle", "Truly Madly"]]]],
+  ["Beauty and Home Services", 28, "Salons and spas, and help that comes to the home, such as repairs and car service.", [
+   ["Salons, spas and beauty services", 15, ["02 Nails", "Alien Tattoos", "Be U Salons", "Bodycraft", "Dazzl", "Glam Studios", "Levo", "Luzo", "Monsoon Salon", "Naai", "O'2 Nails India", "O2 Nails", "Trakky", "Yes Madam", "Zoylee"]],
+   ["Home, repair and car services", 13, ["Aaalsee", "BookmyBai", "Bro4U", "Broomes", "ChefKart", "Coox", "Home Mechanic", "Housy", "Instant Mechanic", "one800", "Steamee", "Trook", "WeClean"]]]],
+  ["Financial Services", 23, "Payments, investing, lending and insurance.", [
+   ["Payments and investing", 15, ["ArthaYantra", "Benow", "BullSpree", "Coin 8", "Dolat Finserv", "Earn wealth", "Fleek", "JaldiBolo", "JustClicknPay", "Oxymoney", "ParaVault", "Piggy", "StockGro", "Transbadi", "YuvaPay"]],
+   ["Lending and credit", 5, ["Kenko Health", "Lets MD", "Paymatrix", "Phocket", "Rupee Circle"]],
+   ["Insurance", 3, ["Bharatsure", "Healthsure", "Ideal Insurance"]]]],
+  ["Real Estate and Co-living", 21, "Co-living, student housing, offices and property platforms.", [
+   ["Co-living and student housing", 12, ["Bizsutra", "Flent", "Grexter", "Hive Hostels", "Hooliv", "TruLiv", "Union Living", "University Living", "Yourspace", "Zenia", "Zocalo Realtech", "Zolo"]],
+   ["Offices and property platforms", 9, ["Avacasa", "Brongo", "Halwasiya & Sons", "LiteStore", "MyHomeKart", "Qdesq", "Settlein", "Symbyont Smart Spaces", "Ziffy Homes"]]]],
+  ["Offline Retail", 12, "Shop chains that sell many kinds of products, including airport and travel stores.", [
+   ["Retail chains and stores", 9, ["Any Minute Retail", "Be Real", "Dayso", "Mink Retail", "RM Retail", "Store Link", "Sumosave Retail Ventures", "The World Store", "Uni Seoul"]],
+   ["Airport and travel retail", 3, ["Mazenta", "Mazenta Retail", "Orchid"]]]],
+  ["Mobility", 6, "Cabs, vehicle rental and used vehicles. Companies that make vehicles are under Other.", [
+   ["Cabs, vehicle rental and used vehicles", 6, ["BluSmart", "Dabadigo", "Door2Door", "EEE Taxi", "Goamiles", "Pumpumpum"]]]],
+  ["Rental Services", 3, "Furniture, appliances and other products on rent. Rented clothes are under Apparel and Footwear.", [
+   ["Furniture, appliance and product rental", 3, ["Letzrent", "Rentkar", "Voorent pvt ltd"]]]],
+  ["Other Consumer Services", 9, "Services for people that fit no other group, such as storage and legal help.", [
+   ["Other consumer apps and services", 9, ["Appa Club", "CooQ", "Drizzy", "Feetapart", "Legalkart", "SpanMyLife", "Spoint", "Store More", "Store My Goods"]]]]]],
+ ["Health", 329, "Anything used for health: care, medicines and supplements, even when it looks like food.", 0, [
+  ["Healthcare Services", 113, "Doctors, clinics, labs and elder care, in person or online.", [
+   ["Online health and telemedicine", 36, ["BeatO", "Biopeak", "Bonatra", "Breathe Well-being", "Cureos", "CureSkin", "Dentamitra Healthcare Technologies", "Diabexy", "DocPlix", "Elevate Now", "Fitterfly", "FutureCure", "GKC Klinica", "GoMedii", "GSBPathy", "Joy Health", "Lifechart", "Lifetime Health", "Lori.Health", "MedCare+", "MedCords", "Medical Sathi", "Muditam", "Nirvasa Healthcare Pvt. Ltd", "Possible", "Remedico", "RxMen", "SecondMedic", "SHL Surgeons House private limited", "Sova Health", "TrueRx", "Truweight", "Unlock.Fit", "Vieroots", "Walnut Health Club", "Zoctr"]],
+   ["Clinics and hospitals", 15, ["7Med", "Dial 4242", "Dr Safe Hands", "ENT Rehab Clinic chain", "Glamyo Health", "Hexahealth", "Mo Ambulance", "Navnath Healthcare", "OnCare", "Soukhyada", "Superhealth", "The Renal Project", "The Rescue Federation", "Ucchvas", "Umarji Hospitals"]],
+   ["Elder care", 15, ["Anvayaa", "Care Allianz", "Careflick", "Emoha", "Genwise", "HCAH", "HearClear India", "Helpee", "Luniq Health", "Project Iron", "Sarathi Eldercare", "Splendido", "Travancore Foundation", "Vansaar", "Vesta Eldercare"]],
+   ["Skin, hair and aesthetic clinics", 14, ["Alive Wellness", "Berkowits", "Clinic Dermatech", "Clinikally", "DHI International", "Evoke", "ISAAC", "Looks Studio", "Lumina", "Rareskin", "True Aesthetics", "Uncover Wellnesss", "V6 clinics", "Yuomo"]],
+   ["Labs and diagnostics", 8, ["Airmed Path Labs", "Answer Genomics", "Bug Speaks", "Curelo", "phleboindia", "Redcliffe Lifesciences", "Vi Scan", "Vidcare Innovations"]],
+   ["Fertility and IVF", 7, ["Baby Joy", "Flertility", "India IVF Fertility", "IVF centre", "Janani.ai", "Seeds of Innocense", "Subhag OTC"]],
+   ["Health software and data", 7, ["BWell", "CheckApp", "Navia Life", "Praan Health", "RxOne", "TrioTree", "VRMDB Services Private Limited"]],
+   ["Physiotherapy and pain care", 7, ["Dr.Su", "FlexifyMe", "Nivaan", "OSSO Health", "Stance Health", "Varco", "Zanskar Health"]],
+   ["Dental care", 4, ["32 Watts", "Manya Dental", "Sab ka Dentist", "Sameday Dentistry"]]]],
+  ["Supplements and Nutrition", 100, "Vitamins, protein, gummies and strips taken for a benefit, even if they taste like food.", [
+   ["Vitamins and daily supplements", 44, ["Amara Organikos", "Aunt Floh", "Ayuzera", "BeastLife", "Beautywise", "Bhooka Haathi", "Bhookha Haathi", "Boldfit", "BuccalUp", "Decode Age", "Devang House", "Fender", "Foxo Health", "Getsupp", "Goat.Fit", "Good Monk", "Gut Wellness Club", "Hack Daily", "Healthgenie", "Healthspan Co", "hoop", "HyugaLife", "Jollywell", "Kenzen Ventures Private Limited", "Lauriko", "Meru Activs", "Mosha", "Mountainor", "Nature Roots", "Neuherbs", "Nutrabay", "Nutrova", "Onelife Nutriscience", "Origins Nutra", "Primary Rx", "Prolgae", "Ripped Up Nutrition", "Setu", "Setu Nutrition", "Spunge", "Suwasthi", "Velbiom Probiotics", "Zenith Nutrition - ASITIS", "ZeroHarm"]],
+   ["Sports nutrition and protein", 23, ["Ace Blend", "Apex Vitals", "Cutis Consumer", "Denzour", "Fitcircle Oziva", "Fitspire", "Full Life", "Healthyhey", "Konverge Healthcare", "Naturaltein", "Pinnacle Bioceuticals", "Plix", "Pod Nutrition", "Protyze", "Right Protein", "RNC Corp LLP (Adrofuel)", "SoPro Nutrition", "Supply6", "SUPPS", "Terra Origin", "UPSNAC", "Yaps & Belly", "Yoga Brands"]],
+   ["Ayurvedic and herbal supplements", 18, ["Addveda", "Alesence", "Axiom Ayurveda", "Dr. Vaidya's", "Guttify", "Herbal Hills", "Inlife Healthcare", "Kapiva", "Mi Labs", "Miracle Drinks", "Morpheme Remedies", "Nixon biotech", "Nutriherbs", "Phytotech Extracts", "Plantomed", "Pure Nutrition", "Simply Herbal", "Surya Herbal"]],
+   ["Gummies, strips and effervescents", 15, ["BioFizz", "Bon Aiyu", "Bonayu", "Essentium Phygen", "Lumy", "Nutrispray", "Nyumi", "Patch Up", "Power Gummies", "Purna", "TruRadix", "Well Being Nutrition", "Wellness Ville Private Limited", "Welly", "Whatsup Wellness"]]]],
+  ["Ayurveda and Herbal", 50, "Ayurvedic and herbal health products, hemp wellness and ayurveda clinics.", [
+   ["Ayurvedic products", 31, ["18herbs", "6rasa", "Aadar", "Aarshaveda", "AuraVedic", "AyuRhythm", "Ayusya Naturals", "Baby Organo", "Better way", "Butterfly Ayurveda", "CureVeda", "Deep Ayurveda", "Dhathri", "Durmeric Naturaceuticals", "Goodveda", "Herb Tantra", "iAyur", "Matsyaveda", "Nabhi Sutra", "Namhya Foods", "Nirogram Ayurveda", "Planet Ayurveda", "Priscaved", "Project Ayurveda", "Sanjeevani", "Shesha Ayurveda", "Sun Ayush", "Syor Pharma", "TruAyur", "Vedic Delite", "Yuvrit"]],
+   ["Hemp and cannabis wellness", 11, ["Ananta Hemp Organics", "B.E.Hemp", "BOHECO", "Grass & Co", "Happie Hemp Private Limited", "Health Horizon", "Hemp Horizons", "Hemptyful", "India Hemp Organics", "Qurist", "WholeLeaf"]],
+   ["Ayurveda and homeopathy care", 8, ["Guduchi", "Kairali Ayurveda", "Madhavbaug", "Nirogstreet", "Pravaayu", "Shathayu Ayurveda", "Sushain", "WelcomeCure"]]]],
+  ["Medicines and Devices", 27, "Pharmacies, medicines and medical devices.", [
+   ["Pharmacy and medicines", 15, ["Anandwellness", "Biddano", "ClickOnCare", "Dava India", "HILT Brands", "LifCare", "Lokam", "Medkart", "Nuaxon Research", "Pharma Branded Generics", "Pharmacy One", "TABLT", "UPURFIT", "Vita", "Zeelab Pharmacy"]],
+   ["Medical and health devices", 12, ["Ayati Devices", "Bael Wellness", "Betterhood", "Curapod", "Lumov", "Neukelp", "Pulse", "Quali55Care", "SNNYLO", "STABL", "UE Lifesciences", "Water Robotics"]]]],
+  ["Women's Health", 20, "Care and products for periods, PCOS, pregnancy and women's nutrition. Pads and tampons are under Personal Care.", [
+   ["Women's nutrition and clinics", 12, ["DailyGlee", "HeraNow", "Moom Health", "Nutridocs", "Nutrizoe", "Proactive For Her", "Savage", "SuperWomen", "Thea Care", "Zealthy", "Zury", "&ME"]],
+   ["PCOS, periods and hormones", 4, ["Gynoveda", "Nyra APP", "Shereos", "Uvi Health"]],
+   ["Pregnancy and postpartum", 4, ["NewMi Care", "Omama", "ONI", "PregBuddy"]]]],
+  ["Mental Wellness", 17, "Therapy, counselling, and products for sleep and stress.", [
+   ["Therapy, counselling and rehab", 14, ["Athena Health", "Creed Essentials", "CUZ", "Felicity Care", "Good Lives", "Heart It Out", "IAmEars", "Jagruti Centres", "Lissun", "Mindpeers", "Mindspring", "NowZone", "Rocket Health", "Veda Lets Get Happi"]],
+   ["Sleep and stress products", 3, ["Calmosis", "Kensho", "Upside"]]]],
+  ["Other Health", 2, "General wellness ranges that fit no other group.", [
+   ["Wellness range", 2, ["Amocare", "YourHappyLife"]]]]]],
+ ["Personal Care", 322, "What goes on skin, hair or body. Make-up is under Cosmetics.", 0, [
+  ["Multi-category Personal Care", 81, "Brands and shops that sell across skin, hair and body, with no single main type.", [
+   ["Natural and organic personal care", 26, ["Arata", "ASA Beauty", "Bare Necessities", "Bare Necessities Zero Waste Solutions", "Bliss Botanicals", "Bliss of Earth", "Bon Organics", "Earthy Sapo", "Fizzy Fern", "Greenberry Organics", "Gulnare", "Kanai Organics", "Mcaffeine", "Mirah Belle", "Nat Habit", "Nature's Absolutes", "Nature's Tattva", "Naturma", "Prakrta", "Pure Sense", "Renaura", "Root Natural", "Soulflower", "St. Botanica", "Vanity Wagon", "Yellow Naturals"]],
+   ["Personal care brands", 23, ["AntiNorm", "AthenaLife", "Bare necessities personal care", "Birdsong", "Dermis Oracle", "Froot Root", "Gubb", "Iluvia Pro", "Its Hemp", "Jungle", "Numour", "Oleum Cottage", "Peep", "Sadatn", "Sammmm", "Scentials", "Science X", "SuperSmelly", "The Beauty Co", "The Tribe Concepts", "Tikitoro", "Tweens Personal Care", "YPlayZ"]],
+   ["Ayurvedic and herbal personal care", 20, ["Aaryanveda", "Aloe Veda Personal Care", "Arali Herbals", "Ayorma", "Blue Nectar", "Cowpathy", "Do bandar", "Finn Cosmetics", "Indewild", "Jovees", "Life & Pursuits", "Natural Vibes", "ORRINA NUTRIMENTS & PROVISIONS PVT.LTD", "Oshea", "Roots and Herbs", "Sadhev", "Soultree - Vedicare Ayurveda", "The Ayurveda Company", "Vedansia", "Vedic Line"]],
+   ["Beauty marketplaces and retail", 12, ["Beauty Band", "Buyume", "Firi", "FOY Beauty", "Kindverse", "Manetain", "Streamline", "Sublime Life", "The Cope Beauty", "The Green Maven", "VanityCask", "Wishbox"]]]],
+  ["Skin Care", 72, "Creams, serums and other skin products, including ayurvedic ones.", [
+   ["Natural and ayurvedic skincare", 26, ["Aaranyaa", "Amaira Herbals", "Aminu", "Biodale", "Conscious Chemistt", "Deconstruct", "Detoxie", "Eartha Naturals", "Enns Closet", "Februus Organics", "FOY Naturals Pvt Ltd", "Fuschia", "Iba Halal", "Just Herbs", "Le Ritual", "Neemli Naturals", "Noor Skin", "RAS Luxury", "Rivona Naturals", "Satliva", "Seabuck Essence - Ayurvaid", "Shae", "Syona", "Vert", "Vya Naturals - MSM Box", "Wikka"]],
+   ["Science-led and dermatologist skincare", 24, ["Asaya", "Be Clinical", "Boldpurity", "CHOSEN by Dermatology", "Clarity Labs", "Clayco", "Conscious Chemist", "CosIQ", "Dermatouch", "Diara", "Dr. Sheth", "Evermore", "Fabb6", "Incnut", "MARÉI Skin", "Moderma", "Native Skin Labs", "Poshan Skincare", "Pulp", "Ralycos LLP", "Sereko", "SkinQ", "Sugandha", "The Solved Skin"]],
+   ["Skincare brands", 22, ["Avataar Skin", "Dr Sheth's", "GloBox", "Is You Skincare", "JustHuman", "Luxurium Beauty", "Mishmash", "Ningen", "Old School Rituals", "Omorfee", "Plenaire", "Project Rue (Place Holder)", "Ready Set Jet", "Reequil", "Saiva Cosmetics Pvt. Ltd", "Sea Soul cosmetics", "Skin Elixir", "Skinpot Co", "Smudg", "The Colony", "The Skin Front", "Zilch"]]]],
+  ["Baby Care", 33, "Baby skincare, diapers, wipes and baby gear. Baby food is under Food.", [
+   ["Baby furniture, gear and essentials", 14, ["Allbabby", "Baby-Minutes", "BabyPro", "BeyBee", "Haus & Kinder", "Little West Street", "Littleolive", "Nestery", "Nomado Kids", "Ozi", "Peeko", "Project Toddler (Place Holder)", "Star & Daisy", "The Mom Store"]],
+   ["Baby skincare and mother care", 13, ["Baby Forest", "Bumberry", "Happylily Care Labs", "Maate", "Memaw", "Mom's Co", "Mommypure", "NapNap", "Nature's Veda", "Orange Sugar", "Shishu", "Tinyone", "Yadasutra"]],
+   ["Diapers and wipes", 6, ["Allter", "Alter", "Buddsbuddy", "Fabie baby", "Mother Sparsh", "Wetex"]]]],
+  ["Hair Care", 26, "Shampoo, oil, treatments, hair colour and extensions.", [
+   ["Shampoo, oil and hair treatment", 20, ["3TenX", "Amright", "Days Ahead", "Fable and Mane", "Fix My Curls", "Freewill", "Go Whipped", "Indishreshtha", "KERA BOND", "KT PROFESSIONAL", "Macrobiotic Herbals", "Nidhi's Grandmaa Secret", "NYNM", "Squigs Beauty", "Tattva Health", "The Earth Collective", "Traya Health", "True Frog (EarthyBlend)", "Truth & Hair", "Zeme"]],
+   ["Hair colour, extensions and styling", 6, ["2.Oh!", "Anveya", "Birds of Paradyes", "Hair Originals", "Pure Naturals", "Streak Street"]]]],
+  ["Men's Grooming", 26, "Shaving and grooming products for men. Trimmers are under Consumer Appliances.", [
+   ["Men's grooming and shaving", 26, ["Beardhood", "Captain Thug", "Caveman Naturals", "DaariMooch", "Dapper Dude", "FolkMen", "Helium for Men", "Juvenor", "Lets Shave", "Luxor", "Mannlich", "OnlyMenGrooming", "Range", "Raw Nature", "Razor Club", "Reginald Men", "Science of Him", "Shepherd for Men", "Skin Elements", "Spruce Shaving Club", "The Alpha Male", "The Real Man", "UrbanGabru", "XL Cricket", "ZK", "Zlade"]]]],
+  ["Feminine Hygiene", 21, "Pads, tampons, intimate care and period relief.", [
+   ["Pads, tampons and period care", 13, ["Azah", "Blood", "Fabpad", "Flawsome flushable", "HealthFab", "LAIQA", "LemmeBe", "Pee Buddy", "PeeSafe", "Plush", "SanNap", "Soothe", "The Woman's Company"]],
+   ["Intimate care and period relief", 8, ["Amiy Naturals", "Carmesi", "Nua", "Pinq Polka", "Rebelle", "The womens company", "Welme", "(Everteen) Wet and Dry Personal Care"]]]],
+  ["Sexual Wellness", 21, "Sexual wellness products and men's sexual health.", [
+   ["Sexual wellness products", 16, ["Amaterasu", "Chocolate X", "Coco Love", "Go4Life", "Imbue Natural", "Kindly Health", "Lovepack Consumers Private Limited", "My Soul", "MyMuse", "NEA Cares", "Neema Sales LLP", "Nooky", "Peppy", "Qurex", "Sangya", "That Sassy Thing"]],
+   ["Men's sexual health", 5, ["Bold Care", "Misters", "Nonu Care", "RaazMD", "Sukham"]]]],
+  ["Bath and Body", 18, "Soaps, body wash, hygiene products and roll-ons.", [
+   ["Soaps, body wash and hygiene", 16, ["Anuspa", "Asear Healthcare Pvt Ltd", "Clensta", "Ghar Soaps", "Koala", "Kronokare", "LAANI", "Malaaha", "Mantis Healthcare", "Nyassa", "Personal Touch", "SMUSH", "Svish", "Tatvik Bath & Body", "Yet Body", "Yours Truly"]],
+   ["Deodorants and roll-ons", 2, ["Bitamin", "Phitku"]]]],
+  ["Fragrances", 16, "Perfumes, deodorants and attars. Home fragrance is under Home.", [
+   ["Perfumes and deodorants", 11, ["Aromatan", "Blabliblu", "Fifth Sense", "Fraganote", "Fraghill", "House of EM5", "Metaman", "Nisara Perfumes", "Perfume Booth", "Perfume Lounge", "Scenzee"]],
+   ["Attars and Indian fragrances", 5, ["Arabian Aroma", "Boond", "Neesh", "Nirmalaya", "Ruhveda"]]]],
+  ["Oral Care", 8, "Products for teeth and mouth. Dentists and aligners are under Health.", [
+   ["Oral care", 8, ["Chipper Consumer Pvt. Ltd", "Daybreak", "Forestica.com", "Koham", "MyORL Care", "Ocare", "Perforacare", "Qelica"]]]]]],
+ ["Apparel and Footwear", 281, "What people wear: clothes, shoes, innerwear and socks.", 0, [
+  ["Fashion Brands and Marketplaces", 78, "Brands that sell clothes for everyone, and sites that sell many clothing brands.", [
+   ["Multi-category fashion brands", 31, ["Benoit Fashion", "BugShield Clothing", "Cove & Lane", "Fab India", "Glam Brands", "Henry and zoe", "House of Masaba", "IBA craft", "IBA Crafts", "KNYA Med", "La Fiza", "Loophoop", "Luxeric", "Madish", "Marca Disati", "Marco Disati", "Mr. Button", "Mydesignation", "nikita Mhaisalkar", "Nyasaa Retail", "Peach and Panda", "Periwinkle Fashion", "Shades Of You", "Shree_Expo", "StalkBuyLove", "Sudathi", "Superb Uniforms", "Thevasa", "Tripr", "Turmswear", "Wild Country"]],
+   ["Sustainable fashion", 18, ["ABIS", "B77", "Bamboo Tribe", "Banana", "Bottle&Co", "BUNKO JUNKO", "Burger Bae", "Cat on a mission", "Chambray & co", "Dejunk", "Ecentric", "Furrl", "SILAYI", "Tantura Fashions", "That's Indian", "TreeWear", "WASSET", "Wellbi"]],
+   ["Fashion marketplaces and tech", 16, ["6 Degrees", "Alt AI fashion", "BeYoung", "Carma Online", "Darveys", "Dripi", "Esther", "Fabriclore", "getNatty", "Indyverse", "MiPhoria", "One24", "Purple Style Labs", "Redesyn", "Rubix", "Stargate"]],
+   ["Streetwear and casual brands", 13, ["ARKS", "Bewakoof", "Bonkers Corner", "Domnic", "Greyy", "Meanders India (Wanderlooms.com)", "Outlaws", "Planet Superheroes", "ReplyAll", "Shopdunia", "Styched", "The Souled Store", "The Vibe Now"]]]],
+  ["Footwear", 49, "Shoes, sandals and sneakers for all ages, including online shoe shops.", [
+   ["Everyday and custom footwear", 28, ["Bersache", "CHK", "Chupps", "Dhajcraft", "Drucks", "Envie Shoes", "ID", "Inmate", "Italian Shoes Company", "Joybean", "Korakari", "Louis Stitch", "Murtle", "Neeman's", "Onru", "RapaWalk", "Rivir Shoes", "SHOEGR", "ShoeKonnect", "Smart Footwear", "Solethreads", "Superkicks", "Terra X", "Theater", "Theatre", "Toucan Shoes", "Vault Kicks", "Yoho Lifestyle"]],
+   ["Sneakers and sports shoes", 13, ["Aeon Sports", "Azani", "Crepdog Crew", "D-FY", "Fausto", "Flatheads", "Gully Labs", "Heelium", "Ikoho Shoes", "Ludic Life", "Rapidbox", "SoleSearch", "Zaydn sneaker"]],
+   ["Kids' footwear", 4, ["Aretto", "Plaeto", "Skoodo", "The Quirly Nari"]],
+   ["Women's footwear", 4, ["Burloe", "CAI", "Flip Slide", "Monrow"]]]],
+  ["Ethnic Wear", 33, "Indian clothing such as sarees, kurtas and lehengas.", [
+   ["Kurtas, lehengas and fusion wear", 24, ["Aachho", "Aacho", "Amaltas", "Cbazaar.com", "Devri (ethnic-wear D2C)", "Dressfolk Private Limited", "Ethnicity", "Fashor", "GoCoop", "House of Chikankari", "Indo era", "Indya", "IRA Soleil", "Kaftanize", "Koskii", "Loomfolks Private Limited", "Onelife Living Private Limited", "Preppy Ventures LLP", "Raisin", "Rewanta", "Shahenaz", "Surma", "The Ethnic Co", "WNW"]],
+   ["Sarees and blouses", 9, ["All Silks", "AseemShakti Enablers (OPC) Pvt Ltd", "GetEthnic", "Huts and Looms", "Kanakavalli", "Libas", "Mulmul", "Very Much Indian", "Yarn India"]]]],
+  ["Women's Wear", 29, "Western, casual and office clothes for women. Sarees and kurtas are in Ethnic Wear.", [
+   ["Western and casual wear", 17, ["Anny", "Berrylush", "Bink", "BoStreet", "Dreamers and Creators Fashion Pvt. Ltd", "Grabkr", "Kazo", "Littlebox", "Newme", "Odette", "Off Duty", "Outzidr", "Pannkh", "Sotbella", "Suqah", "The Label Life", "TrulySma"]],
+   ["Workwear", 9, ["Fable Street", "Harfunlife", "Intermod", "Mavourneen", "OmbreLane", "PowerSutra", "Qua", "RARA", "Salt"]],
+   ["Plus size and maternity", 3, ["A Curve Story", "Absolute Brands", "Stork & Co"]]]],
+  ["Activewear", 25, "Gym, yoga, sports and swim clothing. Sports gear is under Sports.", [
+   ["Activewear and athleisure", 22, ["aastey", "ALCIS Sports", "Armour Heavy", "ARMOUR HEAVYY", "Athlos", "Cava Athleisure", "Chkokko", "Columbia Sportswear - Chogori", "DSJR Fitness", "Dumbell Wear", "Fitreak", "Kica Active", "Life and Jam", "Myriad Activewear", "PlayR", "Silvertraq", "SKNZ", "Stretchery", "TEGO", "TEN x YOU", "VS", "Zymrat"]],
+   ["Swimwear and beachwear", 3, ["NOTH!NG.Co", "The Beach Company", "WomanLikeu"]]]],
+  ["Innerwear and Sleepwear", 23, "Innerwear, shapewear, nightwear and socks for men, women and kids.", [
+   ["Men's innerwear", 9, ["Almowear", "Chromosome", "Cresmo", "DaMENSCH", "FREECULTR", "Modern Crew", "Panteazy", "Rad Mad Bad", "TRYB"]],
+   ["Women's innerwear and shapewear", 8, ["Bummer", "Evora", "House of Zelena", "Krvvy", "ShaperCult", "Shararat", "Tailor & Circus", "Zivame.com"]],
+   ["Kids' innerwear", 2, ["D'Chica", "PLAN B"]],
+   ["Sleepwear and loungewear", 2, ["Sleep Love", "XYXX Apparels"]],
+   ["Socks", 2, ["SocksCarving", "Soxytoes"]]]],
+  ["Men's Wear", 18, "Shirts, trousers, suits and casual clothes for men.", [
+   ["Casual and streetwear", 12, ["Andamen", "Bearhouse", "Celio", "Countrymade Lifestlye", "Freakins", "French Crown", "Henry & Smith", "Keon", "Platinum League", "RIZVOL", "Snitch", "Study by Janak"]],
+   ["Shirts, suits and formals", 6, ["Bombay Shirt company", "Herringbone and Sui", "NorthMist", "Subtract", "The Formal Club", "Turtle"]]]],
+  ["Kids' Wear", 15, "Clothes for babies and children.", [
+   ["Kids' wear", 15, ["Cub McPaws", "Forever Kidz", "GreenDigo", "Hopscotch", "Includ", "Kidbea", "Liz Jacob Apparels", "My Milestones", "Nap Chief", "NautiNati", "Omega Designs", "Popees", "Poppabum", "Stylobug", "Taffykids"]]]],
+  ["Custom and Rental Fashion", 11, "Clothes that are made to measure, rented or pre-owned.", [
+   ["Rental and pre-owned fashion", 6, ["Cycle of Samsara", "Dolce Vee", "Flyrobe", "RENT IT BAE", "Stage3", "Ziniosa"]],
+   ["Tailoring and made to order", 5, ["Cloud Tailor", "LetsDressUp", "Tea and Tailoring (Giacca)", "The Pant Project", "URGENTLEE"]]]]]],
+ ["Business Services", 225, "What other companies buy: software, logistics, marketing and packaging.", 0, [
+  ["Retail and Commerce Tech", 56, "Software and AI tools that help shops and online brands sell. The shops themselves go by their product.", [
+   ["Store and e-commerce software", 32, ["Biizlo", "Brand Visible", "BusinessonBot", "Butterpaper", "Discoo", "Eunimart", "Farzi", "Focus Prism", "GeoIQ", "Glamplus", "GoGlocal", "Gray Routes Technologies", "iDesign Market", "Indus", "Infiliect", "Inspired Kinematics", "Lumitas Digital", "Nexxio", "Nudge", "OrderOn", "Phoenix", "Quiq Labs", "Salonist", "SilverPush", "SnapBizz CloudTech", "Splang", "Stackbox", "Try & Buy", "Typof", "Velvet", "Vyapar", "Xpresslane"]],
+   ["AI, analytics and virtual try-on", 24, ["Amealio", "Angaraag", "Birbal", "Buzzo.ai", "Constems", "CrownIt", "Ettore Care (Orbo)", "FoodioTech", "Intelitaap", "Intelligence Node", "Karomi", "KiKsAR", "Lysten.AI", "ParallelDots", "Preksh", "Radiowalla", "Red Sky Tech", "SaleAssist.ai", "Score AI", "Stalwart Plug N Play", "Try and Buy", "Vinculum", "Weedeo", "Xlens"]]]],
+  ["B2B Marketplaces and Distribution", 52, "Platforms that supply kirana stores and other businesses, or help online brands reach shops.", [
+   ["Kirana and FMCG distribution", 32, ["Aarzoo", "Anka SumMor", "Apnaklub", "Arzoo", "Caterpure", "Dot Me International", "Ebutor", "Fairdeal market", "Grow Kirana", "Gully Network Retail", "Hackle", "Ipank X-bute", "Kidcity", "Kirana King", "Kirana247", "LeanBox", "Max Wholesale", "Now - Retail Delivery App", "NumberMall", "Odicea Distribution Technologies", "Omniflo", "QuikFlo", "Retail Discount", "RetailersBook", "Shopkirana", "The Shirt Shop", "TheOmni.Store", "United Descaler Pvt Ltd", "Vilcart", "Wholesale Box", "WholeScale", "Zaroor"]],
+   ["Other B2B trade", 15, ["Arzooo", "Ensologic", "Green Max Trading", "Jatiyan", "NuTaste", "RcW Cash and Carry", "Restomart", "Riyalto", "Saral", "Sedna", "ShowroomB2B", "Soptle", "TechnifyBiz", "TELVICA INDIA PRIVATE LIMITED", "TRP"]],
+   ["Offline expansion for online brands", 5, ["40perbeat", "Aker Foods", "Doco", "Pop Coins", "Startify"]]]],
+  ["Marketing and Advertising", 41, "Ads, influencer marketing, loyalty programmes and market research for brands.", [
+   ["Ads and digital marketing", 17, ["Access Livelihoods Marketing Services", "Aintu", "Cognitive ROI", "CostBo", "FAVCY", "FirstAdDigital", "Flickstree", "IMAST", "IndieVisual", "Infidigit", "Minifeel", "Printventure", "Rankz", "Rippl", "Wigzo", "Yuni", "Zodiac.ai"]],
+   ["Influencer and creator marketing", 16, ["Appu Social", "ClanConnect", "Cloutflow", "Galleri5", "Gro", "Gro (CAC Reduction)", "Influns", "Memechat", "One Impression", "Ovonts", "Qoruz", "Smyl", "SponsorChampz", "TrueFan", "Viral Pitch", "Wyld"]],
+   ["Loyalty, rewards and research", 8, ["Bintix", "Cashkaro", "Free Stand Sampling Solutions", "Grapevine", "Hubble", "Loyyal", "Project ROI", "Savr+"]]]],
+  ["Logistics and Supply Chain", 30, "Warehousing, trucking and delivery done for other companies.", [
+   ["Warehousing, trucking and supply chain", 22, ["Arvo", "ASNM Care", "Avnide", "Celcius", "COGOS Technology", "DropShop", "eBZaar", "eShipz", "Ezimart", "Grow Simplee", "IMZ Corporate", "Just My Roots", "KhetiM", "LivEasy", "Pico Xpress", "Prozo", "Quickshift", "Raaho", "Ripplr", "Shop Your Trip", "Truxapp", "Velocity Express"]],
+   ["Last-mile and quick delivery", 8, ["3eco Systems", "Adloggs", "DropGo", "Ekasta", "Shiplog", "Skye Air", "ZFW", "Zypp"]]]],
+  ["Contract Manufacturing and Packaging", 20, "Companies that make or pack products for other brands.", [
+   ["Contract manufacturing and ingredients", 11, ["Avees Biocos", "Bidso", "Dadia Chemicals", "DBS Lifestyle", "Food B2B co", "GenMedic", "Mekr", "Modstarch", "Nanotech Chemical Brothers", "Vedic Cosmoceuticals", "Yasham Speciality Ingredients Pvt. Ltd"]],
+   ["Packaging", 9, ["Bambrew", "DCGPac", "Ecoware", "Gemini", "Ourth", "Pack8", "Prowrrap", "Replacing Plastic Fork and Spoons", "Xetgo"]]]],
+  ["Agriculture", 17, "Tools, technology and supplies for farming. Fruits and vegetables themselves are under Food.", [
+   ["Agritech and farm inputs", 17, ["AgriVijay", "Agrowave", "Barton Breeze", "Bharat Agri", "Bharatagri", "BigHaat", "Jovaki", "KisaanSay", "KrishiHub", "Manjha", "Ok India", "Omnia", "Parikshit", "Pepper Farms", "SkyEc", "Verdant Impact", "wesarv agritech pvt ltd"]]]],
+  ["HR and Office Services", 4, "Hiring, staffing and workplace tools for companies.", [
+   ["Hiring, staffing and workplace", 4, ["InstaTal", "Kaam", "SourceBae", "Symplora"]]]],
+  ["Other Business Services", 5, "Services for companies that fit no other group, such as consulting and security.", [
+   ["Other business services", 5, ["Grand Finale", "JB_Air", "Luxury Retail", "RegisterKaro", "Shark Shopfits"]]]]]],
+ ["Drinks", 195, "Anything people drink, from tea to spirits. A cafe chain is a service, so it sits under Consumer Services.", 0, [
+  ["Health Drinks", 28, "Drinks bought for a benefit, such as kombucha, protein and ayurvedic drinks.", [
+   ["Ayurvedic and functional drinks", 15, ["Auric", "Beyond Water", "Bidada Foods", "ishots beverage", "Jumpstart Nutrition", "Kiva", "Knack Beverages", "Maltwin", "Morning Fresh", "Must've Foods", "Nutridynamics", "Shunya", "Spur Zero Calorie Drinks", "Wild Water", "Yoga Jal"]],
+   ["Protein and hydration drinks", 7, ["Aquatein", "Enspiro", "Poptopia", "QSHOT", "Strive", "SUPR Water", "yourG"]],
+   ["Kombucha and gut-health drinks", 6, ["Flying Kombucha", "Gutz", "Kombucha Brewers India Pvt. Ltd", "Luumpa", "Mountain Tribe", "Peping"]]]],
+  ["Alcoholic Drinks", 25, "Beer, wine and spirits.", [
+   ["Spirits and wine", 15, ["BARBREW BEVERAGES PVT LTD", "Barney's", "Barneys Hard Seltzers", "BlackBow", "Blisswater", "Blisswater Industries Pvt Ltd", "BottleShop", "Boutique Spirit Brands", "Kaya", "Monika Alcobev Limited", "Moonshine Meadery", "Resvera", "RockClimber", "Spaceman Spirits Lab", "Stranger & Sons"]],
+   ["Beer", 10, ["AlcoBev", "Bira", "BrewDog", "Gateway Brewery", "Geist", "MP based beer brand", "Proost69", "White Rhino", "Witlinger", "World of Brands"]]]],
+  ["Juices", 25, "Fruit drinks, smoothies, cold-pressed juice and coconut water.", [
+   ["Fruit drinks and smoothies", 14, ["Aras Agro Private Limited", "Good Juicery", "Groovy", "Healthy Smoothies", "HVC Foods & Beverages Private Limited", "LehBerry", "LQI", "Natura Fresh", "OMG", "Rio", "Rus Organics", "Smoodies", "Yoga Pulp", "Yose"]],
+   ["Coconut water", 6, ["CocoTime", "Devouement Services Private Limited", "Habhit Wellness Pvt Ltd", "Raskik", "ROLIGT FOODS PVT LTD(COCOWORKS)", "Storia"]],
+   ["Cold-pressed juices", 5, ["Arka", "Imagine Beverages", "RAW Pressery", "Sattwa Juices", "The Fresh Press"]]]],
+  ["Coffee", 24, "Coffee powder, beans, capsules and ready-to-drink coffee. Coffee shops are under Consumer Services.", [
+   ["Coffee powder and beans", 15, ["Beanly", "Bili hu coffees", "Brewtown", "CAFENATELY", "Cohoma", "Corridor 7", "Democratic Coffee", "FIX COFFEE", "Implse", "InCreda Brew", "Rage Coffee", "Slay Coffee", "Something Brewing", "Toffee Coffee Roasters", "VS Mani & Co"]],
+   ["Cold brew and ready-to-drink coffee", 6, ["BONOMI", "Cravova", "EasyCoffee", "Sleepy Owl", "Theka Coffee", "Woke Beverages Pvt Ltd"]],
+   ["Coffee machines and capsules", 3, ["Bonhomia", "Coffeeza", "Roastea"]]]],
+  ["Mixers and Non-alcoholic Drinks", 23, "Tonic water, cocktail mixers, and beer or spirits without alcohol.", [
+   ["Tonic water and cocktail mixers", 17, ["Bartisans", "Bengal Bay Drinks", "DrinkTales", "Drinktales Products LLP", "InACan", "Jade Forest", "Jimmy's Cocktails", "Katwa Industries", "MXYR", "MYXR Drinks", "O'be Cocktails", "Pour'D", "Sippin'", "Slosh", "Svami Drinks", "SWA Artisanal Drinks", "Swizzle"]],
+   ["Non-alcoholic beer and spirits", 6, ["3sisterdrinks", "3Sisters Drinks", "Catwalk Botanics", "Coolberg", "FIZZICO", "Frooters"]]]],
+  ["Tea", 23, "Tea, herbal tea, iced tea and bubble tea brands. Tea cafes are under Consumer Services.", [
+   ["Tea and herbal tea", 18, ["Amaara", "Amaara Herbs", "Blue Tea", "Brew", "Brewed Ventures Private Limited", "Chai King", "Chaizup", "FIrst Bud Organics", "Goodwyn", "Kefi Organics", "Planter's Choice", "Tea Cultures of the World", "Tea Trunk", "TeaMonk", "TGL", "The Good Life Co", "Vahdam Teas", "WoolahTea"]],
+   ["Iced, bubble and ready-to-drink tea", 5, ["Brewhouse", "Brin", "Eten Craft", "Skoosh (Pops & Drops LLP)", "Vayu"]]]],
+  ["Dairy and Plant-based Drinks", 17, "Milkshakes, milk drinks and plant milks such as oat. Plain milk is under Food.", [
+   ["Milk drinks and plant milks", 17, ["1Ness", "Again", "Alt Foods", "BEVRY (Rap Brew)", "Brekkie", "Dancing Cow", "Drupe", "Faymylk", "Helico Foods", "Helonic Foods", "InstaDay Beverages", "Nuvie", "One Good", "Only Earth", "Pilk", "Proliva", "Purple Patch"]]]],
+  ["Soft Drinks", 15, "Sodas, sparkling drinks and energy drinks.", [
+   ["Sodas and energy drinks", 15, ["Aloha", "Chini Kum", "Dang", "Envigor", "Fyre", "Gold Fogg", "Goli Soda", "Joules Health", "Misfits", "Neopop", "NO Carbs Drink", "Polkapop", "TABP", "Vold Energy Drink", "XLR8"]]]],
+  ["Water", 10, "Packaged, flavoured and functional water.", [
+   ["Packaged and functional water", 10, ["Aqle", "Evocus", "Nomad Neu", "Ocean Beverages", "Opp", "OwO Tech", "Punnyadhara", "PureX", "Whatr", "YUL"]]]],
+  ["Other Drinks", 5, "Brands with a mixed range of drinks and no single main type.", [
+   ["Mixed drinks range", 5, ["Bored Beverage", "Rio Innobev", "Shadrasa Brands Private Limited", "Terps & Co", "Tiggle"]]]]]],
+ ["Home", 181, "Things for the house: furniture, decor, kitchenware and cleaning.", 0, [
+  ["Home Decor", 42, "Furnishings, handicrafts and lighting.", [
+   ["Home furnishings and decor", 24, ["Amoliconcepts", "Artment", "AweLive", "Dusaan", "Earth Heart", "Elite Decor", "Ellementary", "Fig Living", "Fleck", "Frikly", "Home Strap", "HomeEssentials", "HomeMonde", "Modern Quests", "Recycle Green", "Rooms that groom", "Scale Sauce", "Tangerine", "THE PLATED PROJECT", "The Wishing Chair", "The Yellow Dwelling", "Tulips India", "Vaaree", "Wall Mantra"]],
+   ["Handicrafts and artisan decor", 14, ["Apka Mart", "Asili By Anika", "Blue Barrows", "Caravan Craft", "Clay & Glaze - Studio Pottery", "Country Clay", "DecorTwist", "Discovered", "Hohmgrain", "IndianYards", "Karighar", "Nestasia", "Peepul Tree", "Rare Planet"]],
+   ["Lighting", 4, ["FOS DESIGNS AND SERVICES PVT LTD", "Just Light", "Orlo", "Rosha"]]]],
+  ["Home Care and Cleaning", 27, "Cleaners, detergents, mosquito repellents and tissue paper.", [
+   ["Cleaners and detergents", 22, ["Awenest", "Born Good", "BubbleNut Wash", "Cleevo", "Duzo Cleaners", "Ecosys", "Happi Planet", "Herbal Strategi", "Home Hygiene", "Invisel", "Koparo Clean", "Krama", "Recube Circular Solutions Pvt. Ltd", "Scrubsy", "Shimmer", "Squeaky clean", "The Better Home", "The Honest Home", "Vooki", "Xbrite", "Xynol (R)", "Zimmer Aufraumen"]],
+   ["Mosquito and pest repellents", 3, ["Aringel", "Ecocrest", "Kick Boxor"]],
+   ["Paper and tissue products", 2, ["Honest Home", "OG Hemp"]]]],
+  ["Furniture", 25, "Furniture for homes, offices and kids' rooms.", [
+   ["Home and office furniture", 21, ["Bello Foyer", "Bent Chair", "Crafts Mill (Readily)", "Furnishka", "Gharaana", "GoZefo", "Lakkadhara", "LuxeBuy", "Nexprt", "Oker", "Pelican", "Reclaimed Wood Furnishings Pvt. Ltd", "Restly", "SimplifiNest", "Snug square", "Sofaab", "Superergo", "The Fluffy Company", "Vergo", "WoodBuzz", "Wud Homes"]],
+   ["Kids' furniture", 4, ["Boingg", "Hunyhuny", "iKooji", "Magical Nest"]]]],
+  ["Kitchen and Dining", 23, "Cookware, bottles, tableware and storage. Electric machines are under Consumer Appliances.", [
+   ["Cookware", 14, ["Cumin Co", "Femora", "FIREUP Cookware", "Human Hydro", "Indus Valley", "Kroslo", "Kréme", "P-TAL", "Palette Brands", "Shay", "Stahl Kitchens", "The Strange Co", "Warpfy", "Wonderchef"]],
+   ["Bottles, tableware and storage", 9, ["Black Carrot", "Confluence Solutions", "Ecoop", "EcoSoul Home", "Haus of Bars", "Merlin Brands (Rabitat & Headway)", "Selvel", "Solara Home", "Tintbox"]]]],
+  ["Incense and Devotional", 21, "Incense, puja products, candles and home fragrance.", [
+   ["Candles and home fragrance", 12, ["Dev Gandha", "Deve Herbs", "EKAM", "Goodmelts", "Indian Crystal Company", "Keya Seth AromaTherapy", "Nytarra", "Premium candle", "Secret Alchemist", "SQUISH TOWN", "The Hand Made Store", "VEEDAA"]],
+   ["Incense and puja products", 9, ["Arth - Dungtech", "Divine Hindu", "Giri", "Hoovu Fresh", "Phool.co", "Poojai", "Recycle Aastha Nature Private Limited", "Swaha", "Utsav"]]]],
+  ["Gardening and Plants", 16, "Plants, planters and kits to grow at home.", [
+   ["Grow-at-home and gardening kits", 10, ["Agro2o", "Bloombuddy", "Bombay Greens", "Growcerys", "Karat Farms", "Kyari", "Lazy Gardener", "Source India Inc", "Trust Basket", "UGAOO"]],
+   ["Plants and planters", 6, ["Exotic Flora", "Greenkin", "Nurturing Green", "Palasa", "Plantas", "Urvann"]]]],
+  ["Home Improvement", 16, "Building materials, bath fittings and interior design.", [
+   ["Building materials and bath fittings", 11, ["Balneo", "Colston Wellness & Bath", "Construmart", "Everhome", "Florzy", "Handy Panda", "Housie", "Lorazzo", "Mad Over Buildings", "McCoy Mart", "Ruhe"]],
+   ["Interior design", 5, ["Atluxe.ai", "Bonito Designs", "Decorpot", "Hipcouch", "SurfaceLife"]]]],
+  ["Mattresses and Bedding", 11, "Mattresses, pillows and bed linen.", [
+   ["Mattresses, pillows and bed linen", 11, ["Abrazo", "Doctor Towels", "Flo Mattress", "Kozynap", "Linen Trail", "Naksh", "SleepyCat", "Sunday Mattress", "The Sleep Company", "Trajectory", "UUO Innovation Private Limited"]]]]]],
+ ["Personal Accessories", 112, "What people carry or wear besides clothes: jewellery, bags, eyewear and watches.", 0, [
+  ["Jewellery", 45, "Fine, lab-grown and fashion jewellery.", [
+   ["Lab-grown diamonds and fine jewellery", 28, ["Amaris", "Aukera", "Aupulent", "Avira Diamonds", "Ekatra", "Emori", "Everyday Diamonds", "Fiona Diamonds", "Firefly", "I Love Diamonds", "Ivana", "Jewel Box", "Kitara", "Lucira", "Onya Diamonds", "ORNAZ", "PALMONAS", "PJ Moonstone", "Reia Diamond", "Smars Jwellery", "Sola", "Solitario", "TaaraLaxmii", "The6C", "True Diamond", "Unniyarcha Design", "Whitehathi", "Zavya"]],
+   ["Fashion jewellery", 17, ["10 Grams", "AMAMA Jewels", "Aulerth", "Binni", "eJOHRI", "Eternz", "fourseven", "Fresh Purple", "Japam", "Ornativa", "Pipa+Bella", "Rings and I", "Salty", "STARANSA CLOTHING PVT LTD", "Sukkhi", "Tribe - Amrapali", "Zariin"]]]],
+  ["Bags and Luggage", 36, "Handbags, backpacks, luggage and leather goods. A luxury handbag is still a bag.", [
+   ["Handbags and backpacks", 15, ["BagsRus", "BeeArmour", "Cosmus", "Covo", "Ecoright", "Eske", "Eume & Murano", "God's Ghost", "Indian Walker", "Mayu", "Miraggio", "Rashki", "tara", "VOLOQ", "Zouk"]],
+   ["Luggage and travel gear", 14, ["Assembly Luggage", "EUME", "Fatmug", "High spirit Luggage", "NasherMiles", "OKAMI", "Road GODS", "Scarters", "Strutt", "Tramora", "Uppercase", "Urban tribe", "Verage", "Xwrks"]],
+   ["Leather goods and wallets", 7, ["Cuero", "GoAtter", "Gunmetal Stitches", "Kompanero", "Nappa Dori", "Tiger Marron", "Wildhorn"]]]],
+  ["Stationery and Gifts", 15, "Stationery, school supplies and gifting.", [
+   ["Stationery and school supplies", 9, ["Educlouds", "Edyoo", "FotoKart", "inkFlap", "Nivaala", "Plain Sailing", "Propshop24", "Schoolkart", "Scoobies"]],
+   ["Gifting", 6, ["99Gifts", "IGP", "Outlier Foods Pvt Ltd", "The pink hippo", "Winni", "Zuvees"]]]],
+  ["Eyewear", 6, "Glasses, sunglasses and eyewear stores.", [
+   ["Glasses and sunglasses", 6, ["ClearDekho", "CVC Opticals", "EyeMyEye", "Frameskraft", "LensFit", "YourSpex"]]]],
+  ["Watches", 1, "Watches worn for style. Smartwatches are under Consumer Electronics.", [
+   ["Watches", 1, ["Jaipur Watch Company"]]]],
+  ["Other Accessories", 9, "Belts, scarves and other small accessories.", [
+   ["Belts, scarves and other accessories", 9, ["DailyObjects", "Hexafun", "LimitedXDrops", "Niche One", "NOOE", "Quick Brown Fox", "Sanskriti Fab", "Torero", "Trisu"]]]]]],
+ ["Sports", 69, "Sports and fitness gear, coaching, gyms and apps. Sports clothing is under Apparel and Footwear.", 0, [
+  ["Sports Equipment", 30, "Sports and outdoor gear, fitness equipment and cycles.", [
+   ["Sports and outdoor gear", 16, ["Adventure Worx", "ALLSports", "AVRO Helmets", "Elevar Sports", "Jäger Smith", "Moonwalkr", "Outdoor Goats", "Raida Gears", "Rynox", "Slovic", "SportsHub", "Strauss", "Timilo", "Trekk It", "Unbeat", "Yait Sports"]],
+   ["Fitness equipment", 9, ["AroLeap", "Burnlab", "Durafit", "Firstrizon", "KriyaFit", "Rookie Deck", "Total Sports & Fitness", "Wiselife", "YogiFi"]],
+   ["Cycles", 5, ["Cycle Circle", "Just Buy Cycles", "OMO Bikes", "Starkenn Sports Pvt Ltd", "Tru Bike"]]]],
+  ["Sports Tech and Coaching", 22, "Sports venues, coaching, and platforms for fans and athletes.", [
+   ["Sports venues and coaching", 12, ["9Sportz", "Athlore", "Elevare Sports", "Enjogo", "Gear Up Club", "Hudle", "PlayAll", "SpectaCom Global", "Sportido", "Sports for Life (SFL)", "Sports Industry of India Inc", "Tida Sports"]],
+   ["Sports tech and fan platforms", 10, ["Aethlete", "CricHeroes", "GameToAuction", "GoPllay", "Immerzap", "MFN", "Proem Sports", "SportsApp", "SportZchain", "Str8bat"]]]],
+  ["Fitness", 17, "Gyms, studios, and fitness and yoga apps.", [
+   ["Fitness and yoga apps", 12, ["Burgers To Beasts", "Do.Yoga", "Impact", "Knecct", "Know", "Machaxi", "MyHealthBuddy", "Shvasa", "Simple Soulful", "Squadfitt", "Tagda Raho", "TurfsnMeals"]],
+   ["Gyms and studios", 5, ["Cult Fitness", "Fitpass", "Fitternity", "WTF", "WTF Gyms"]]]]]],
+ ["Toys and Games", 53, "Toys for children, and games people play on a screen.", 0, [
+  ["Toys", 32, "Toys, learning kits and board games.", [
+   ["Learning kits and board games", 19, ["Aavishkar", "Brainstars Services", "Coco Moco Kids", "Curious Cub", "DICE Toy Labs", "Gamerheads", "Happy Mango", "Imagimake", "Jack in the Box", "JoGenii", "Kidology", "MagicCrate", "Mumtree", "My Wonder", "NESTA Toys", "Play Shifu", "Smartivity", "Stone Sapphire", "Xplorabox"]],
+   ["Toys and play", 13, ["Aditi Toys", "AIKO Toys", "Ariro Toys", "Blend Block", "Elefant", "Jammbo", "Luma World", "Shumee Toys", "Snooplay", "Urban Totts", "Wembley", "Wippi", "Zippy"]]]],
+  ["Video Games", 21, "Gaming, e-sports, fantasy sports and real-money games.", [
+   ["Fantasy sports and real-money games", 11, ["9stacks", "Dacby", "DFX World", "EWAR", "League SX", "MetaShot", "Metasports 11", "MGPL", "PeCfy", "PlayCKC", "Pokerhigh"]],
+   ["Gaming and e-sports", 10, ["E Sports XO", "Funnearn", "GameEon Studios", "Hunter Games", "Hypernova", "MChamp", "RookTook", "Rooter", "Shortgun", "Skyesports (Jet Synthesis)"]]]]]],
+ ["Consumer Electronics", 49, "Gadgets people buy: phones, audio, wearables and smart home devices.", 0, [
+  ["Smart Home", 19, "Smart switches, locks, cameras and home automation.", [
+   ["Home automation", 16, ["Aliste Technologies", "Cubical Labs", "Eden IOT", "EDT World", "Homified", "Intelligent Mirror", "Lunooom", "Picostone", "Ray's Baby", "Sama", "SENSEnuts", "Silvan", "SustLabs", "Svarochi", "Whitelion", "Zunpulse"]],
+   ["Security and smart locks", 3, ["Denler", "Open Appliances", "Tiger Tech"]]]],
+  ["Audio and Wearables", 16, "Headphones, speakers, smartwatches and other wearables.", [
+   ["Audio, smartwatches and wearables", 16, ["aabo", "Actofit", "Anbronica Technologies (Deciwood)", "Crossbeats", "CrossLoops", "Gizmore", "Go Noise", "Hammer", "Hoppup", "KejByKej", "Leaf Studios", "NuRepublic", "Sone Audio", "TAGG Digital", "Turet", "WatchOut Wearables"]]]],
+  ["Phones, Laptops and Accessories", 10, "Phones, laptops, and the accessories and repairs that go with them.", [
+   ["Phones, laptops and accessories", 10, ["Ambrane", "Control Z", "Digitek", "Fox My Box", "Gazato", "Grest", "Kreo Tech", "Mart IT", "Primebook", "Wings"]]]],
+  ["Other Electronics", 4, "Gadgets that fit no other group, such as drones, cameras and power banks.", [
+   ["Consumer gadgets, drones and cameras", 4, ["Izicart", "Pebble", "Starshine", "VHSMO"]]]]]],
+ ["Pet Care", 43, "Everything for pets. This sector is new: Dealflow's list has no place for it today.", 1, [
+  ["Pet Products", 17, "Pet accessories and care products, and shops that sell them.", [
+   ["Pet accessories and care", 17, ["AnimalHealth", "BLEP", "Captain Zack", "Cuddly Beans", "Goofy Tails", "Just Dogs", "Mr N Mrs Pet", "MyPetz", "Nootie", "Opus Pet", "Petnest", "PetSutra", "Petzzco", "Supertails", "Tailblaze", "The Good Paws", "WoofsNWags"]]]],
+  ["Pet Services", 16, "Vets, pet grooming and pet platforms.", [
+   ["Vets, grooming and platforms", 16, ["Awwzo", "Bhao Bhao", "Dr Doodley", "Furrden", "Maxvets", "MONKOODOG", "Moonkodog", "PawPurrfect", "Petmate", "PetsGo", "PetzSo", "Vetic", "Wagr", "Wiggle", "Wiggles India", "Zoodle"]]]],
+  ["Pet Food", 10, "Pet food and treats.", [
+   ["Pet food and treats", 10, ["Bennysbowl", "Doggie Dabbas", "Dogsee Chew", "Lizzy's Delicious", "Maggie's", "Nuts Over Mutts", "Purebite", "Right4Paws", "Smylo", "Zoomies"]]]]]],
+ ["Consumer Appliances", 36, "Machines for the home, from fans to purifiers and trimmers.", 0, [
+  ["Home Appliances", 12, "Fans, coolers and other machines for the home.", [
+   ["Fans, coolers and home appliances", 12, ["AC Doctor", "Beyond Appliances", "Breethr", "Digi2L", "Gorilla (Atomberg Technologies)", "Helium Air", "Longway", "Nuuk", "Oakter", "OhLocal", "Ottomate", "Streampro"]]]],
+  ["Kitchen Appliances", 10, "Machines used to prepare and cook food. Pots, pans and bottles are under Home.", [
+   ["Kitchen appliances", 10, ["Brewtal", "Curaa Home", "Evochef", "Flabbr", "Flabrr", "Foundry", "kaapi machines", "Mukunda Foods", "On2Cook", "Upliance.ai"]]]],
+  ["Air and Water Purifiers", 7, "Machines and filters that clean air or water.", [
+   ["Air and water purifiers", 7, ["Airth", "Atovio", "Hello Boon", "Karban Airzone", "Lustral Waters", "Swajal", "WaterScience"]]]],
+  ["Personal Care Appliances", 7, "Trimmers, massagers and other grooming devices.", [
+   ["Trimmers and grooming devices", 7, ["beatXP", "Caresmith", "Elunor", "Evove", "Protouch", "Tash Hair", "Winston"]]]]]],
+ ["Cosmetics", 22, "Make-up only. Creams and other skin products are under Personal Care.", 0, [
+  ["Makeup", 22, "Make-up for face, eyes and lips.", [
+   ["Face, eye and lip makeup", 22, ["Alanna Lip Care", "Aquila", "Azafran", "Belora", "Blur", "C2P Pro", "Disguise Cosmetics", "Elemnt", "Elitty Cosmetics", "Fae Beauty", "FLiCKA", "Gush Beauty", "House Of Makeup", "Hyue", "Lenphor", "Mila Beaute", "Plumebeauty", "Praush", "Recode", "Ruby's Organics", "Type Beauty", "Typsy Beauty"]]]]]],
+ ["Other", 36, "Companies that fit none of the other sectors.", 0, [
+  ["Electric Vehicles and Auto", 13, "Electric vehicles, batteries and auto parts. Cabs and vehicle rental are under Consumer Services.", [
+   ["Electric vehicles, batteries and auto parts", 13, ["Autofy", "Cleveland Cyclewerk", "Detel", "eBik", "Grand PitStop", "Hero Electric", "Hoora", "InGo", "Involve", "Orxa-Energies", "Pathpavers", "Strom Motors", "Zadd Automotive"]]]],
+  ["Clean Energy and Environment", 8, "Clean energy, waste and climate businesses.", [
+   ["Clean energy, waste and climate", 8, ["KaizenWorks", "OFFSETGO", "Oorjan", "Pepfuels", "Renon", "Sampurn(e)arth Environment Solutions", "Uravu Labs", "YogaAir"]]]],
+  ["Multi-brand Houses", 7, "Companies that own or buy several brands across sectors.", [
+   ["House of brands and roll-ups", 7, ["AHPL", "Being Brands", "Bozzil", "Everyou Consumer", "Lemonade", "White Inc", "ŌRANGÈ"]]]],
+  ["Smoking and Vape", 3, "Smoking products, vapes and their alternatives.", [
+   ["Smoking, vape and alternatives", 3, ["7's Club", "Cards", "Hurb"]]]],
+  ["Other Business", 5, "Holding companies, funds and unusual businesses.", [
+   ["Holding companies, funds and unusual businesses", 5, ["Abha Bio", "Skylink Skylink Aero Pitch Deck", "SuperSpring", "T9L Venture Studio", "The Boring Company"]]]]]]
+];
+$("iladder").innerHTML=`<span class="rl">Old Dealflow</span>`+T("Old Dealflow: one industry","One label per deal, such as Food, Technology or Retail Online. Some describe the product, others only how it is sold.","code","Food","div","grid-column:span 3")
+ +`<span class="sp"></span>`+[1,2,3].map(()=>DN).join("")
+ +`<span class="rl">New Dealflow</span>`
+ +T("L1 · Sector","What the customer buys. The widest level, with 16 to choose from.","lvl","<b>Food</b><small>L1 · Sector</small>")
+ +T("L2 · Product group","The family the product belongs to. This is the name shown in the WIP list.","lvl","<b>Snacks</b><small>L2 · Product group</small>")
+ +T("L3 · Product type","The narrowest level: what exactly the company makes or does.","lvl","<b>Popcorn and makhana</b><small>L3 · Product type</small>");
+const IR=[
+ ["An online shoe shop","Retail Online","Apparel and Footwear","Footwear","Everyday and custom footwear","The product decides","L1 is what the customer buys, not how it is sold. So Retail Online, Retail Offline and Technology are no longer industries."],
+ ["Vitamin gummies","Food","Health","Supplements and Nutrition","Gummies, strips and effervescents","Taken for health means Health","Eaten is Food and drunk is Drinks. But powders, capsules and gummies taken for a benefit are Health, even if they taste like food."],
+ ["A tea cafe chain","Beverages","Consumer Services","Restaurants and Cafes","Cafes, tea and coffee chains","A restaurant is a service","A brand that sells packed tea goes to Drinks. A place that serves tea goes to Consumer Services."]
+];
+$("irules").innerHTML=IR.map(r=>T(r[5],r[6],"",`<td class="o">${mk(r[0])}</td><td class="h" data-l="Old Dealflow">${esc(r[1])}</td><td class="n"><b>${esc(r[2])}</b>&nbsp;<i>›</i> ${esc(r[3])}&nbsp;<i>›</i> ${esc(r[4])}</td>`,"tr")).join("");
+const drawL1=i=>{const s=TREE[i];
+ $("ipanel").innerHTML=`<p class="pdesc">${q(s[2])}</p><ul class="tiles">`+s[4].map(g=>T(s[0]+" › "+g[0],g[2],"tile",`<div class="n"><span>${q(g[0])}</span><i>${g[1]}</i></div>`+g[3].map(p=>`<p><span>${q(p[0])}</span><span>${p[1]}</span></p>`).join(""),"li")).join("")+`</ul>`};
+
+/* ---------- 2 · contacts ---------- */
+const CT=[
+ ["Founder","2,049","Pitching their own company","The company itself: its founder, CEO or someone from its own team."],
+ ["Professional services","1,581","Bringing a client's deal","Investment bankers, advisers, consultants and CA firms who bring a client to you."],
+ ["Investor","253","Sharing a deal or investing together","VC funds, angel networks and accelerators. This tag is our addition.",1],
+ ["RPSG management","215","Passing a deal on from inside RPSG","Anyone with an RPSG email address."]
+];
+$("cladder").innerHTML=`<span class="rl">Who they are</span>`+CT.map((c,i)=>T(c[0],c[3],"lvl",`<b>${esc(c[0])}</b><small>${c[1]} contacts</small>${c[4]?`<span class="tag">Added</span>`:""}`,"div","--r:"+(i+1))).join("")
+ +`<span></span>`+CT.map(()=>DN).join("")
+ +`<span class="rl">Why they reached out</span>`+CT.map((c,i)=>`<div class="why" style="--r:${i+1}">${q(c[2])}</div>`).join("");
+const S=`<span class="sure">Sure</span>`,L=`<span class="sure l">Likely</span>`,X=`<span class="sure x">Not clear</span>`;
+const CR=[
+ ["The email address is the company's own","Founder",S,"Company email","The part after the @ matches the company's website or name, so the person works there."],
+ ["The email address is an RPSG one","RPSG management",S,"RPSG email","The part after the @ belongs to RPSG or to the fund."],
+ ["The email address belongs to a bank or adviser, or the same firm brought two or more companies","Professional services",S,"Adviser firm","A firm that brings one company after another is working for its clients. We found 312 such firms."],
+ ["The email address belongs to a fund, angel network or accelerator","Investor",S,"Investor firm","We found 108 such firms. Correct one firm, and everyone from it is corrected."],
+ ["Old Dealflow or the source notes name them as the company's founder or management","Founder",S,"Role in Old Dealflow","Old Dealflow has a role for some contacts, and the source notes often say who the founder is."],
+ ["A personal email address, and they wrote in directly","Founder",L,"Wrote in directly","No firm is named, and the deal came in cold. Most often this is the founder."],
+ ["A personal email address, on a deal that came from a banker or an investor","Professional services or Investor",L,"From the deal's source","The person says nothing about a firm, so we go by the source of the deal."],
+ ["None of these","No tag yet",X,"Not clear","No email, a personal one, or a work address we couldn't place, and nothing else to go on."]
+];
+$("crules").innerHTML=CR.map(r=>T(r[3],r[4],"",`<td>${mk(r[0])}</td><td class="o" data-l="Tag">${esc(r[1])}</td><td>${r[2]}</td>`,"tr")).join("");
+
+/* ---------- lists behind the "not clear" tiles ---------- */
+const NEED=[
+ "Almora Botanicals",
+ "ASAP",
+ "Auntie Fungs",
+ "Autoflipz",
+ "Autoverse",
+ "Blade",
+ "Bombax",
+ "Born Babies",
+ "Butt Chique",
+ "ClearNasal",
+ "De Vagabond",
+ "Dhurina",
+ "Eagle Eye",
+ "EmoMee",
+ "FIMS",
+ "Grace and Stella",
+ "Hippoo",
+ "Holistic",
+ "IDprop",
+ "Jordyblue",
+ "La' Forte",
+ "Le Mill India",
+ "MyDaily",
+ "Myints",
+ "Nema Care",
+ "Nutbolt",
+ "Pidge",
+ "Plunes",
+ "Project Elixir",
+ "Ranjana",
+ "RawRX",
+ "Rosemoore",
+ "Scrumme",
+ "ShowMe",
+ "SIII",
+ "Six Yard Story",
+ "Soul Strips",
+ "Supercluster",
+ "Texas",
+ "Thiklok",
+ "TimbreSonic",
+ "Tyro.Fit",
+ "VegaBytz",
+ "Venue360",
+ "Workoplace"
+];
+/* [company, where we placed it] */
+const CHECK=[
+ ["10on10 foods", "Food › Staples › Flour, rice, pulses and millets"],
+ ["Alpino Health Foods", "Food › Breakfast and Spreads › Peanut butter, honey and spreads"],
+ ["Aquila", "Cosmetics › Makeup › Face, eye and lip makeup"],
+ ["Arvo", "Business Services › Logistics and Supply Chain › Warehousing, trucking and supply chain"],
+ ["Arzooo", "Business Services › B2B Marketplaces and Distribution › Other B2B trade"],
+ ["AthenaLife", "Personal Care › Multi-category Personal Care › Personal care brands"],
+ ["AuraVedic", "Health › Ayurveda and Herbal › Ayurvedic products"],
+ ["BARBREW BEVERAGES PVT LTD", "Drinks › Alcoholic Drinks › Spirits and wine"],
+ ["Barney's", "Drinks › Alcoholic Drinks › Spirits and wine"],
+ ["Barneys Hard Seltzers", "Drinks › Alcoholic Drinks › Spirits and wine"],
+ ["BatcavesPopcorn", "Food › Snacks › Popcorn and makhana"],
+ ["Benoit Fashion", "Apparel and Footwear › Fashion Brands and Marketplaces › Multi-category fashion brands"],
+ ["Blabliblu", "Personal Care › Fragrances › Perfumes and deodorants"],
+ ["Blisswater", "Drinks › Alcoholic Drinks › Spirits and wine"],
+ ["Breethr", "Consumer Appliances › Home Appliances › Fans, coolers and home appliances"],
+ ["Burgrill", "Consumer Services › Restaurants and Cafes › Restaurants and QSR chains"],
+ ["Control Z", "Consumer Electronics › Phones, Laptops and Accessories › Phones, laptops and accessories"],
+ ["Curated Store", "Consumer Services › Online Marketplaces › Multi-category marketplaces"],
+ ["D2C Milk", "Food › Dairy and Eggs › Milk and milk products"],
+ ["Diat Agro Holding Pvt. Ltd", "Food › Staples › Flour, rice, pulses and millets"],
+ ["Enoki Hospitality", "Consumer Services › Travel and Hospitality › Hotels, villas and hostels"],
+ ["Envie Shoes", "Apparel and Footwear › Footwear › Everyday and custom footwear"],
+ ["Evolved foods", "Food › Plant-based Protein › Meat and egg alternatives"],
+ ["Fifth Sense", "Personal Care › Fragrances › Perfumes and deodorants"],
+ ["First Flight", "Consumer Services › Travel and Hospitality › Trips, tours and travel booking"],
+ ["FirstAdDigital", "Business Services › Marketing and Advertising › Ads and digital marketing"],
+ ["Fishmongers", "Food › Meat and Seafood › Meat, poultry and seafood"],
+ ["Flying Kombucha", "Drinks › Health Drinks › Kombucha and gut-health drinks"],
+ ["Fraghill", "Personal Care › Fragrances › Perfumes and deodorants"],
+ ["Gizmore", "Consumer Electronics › Audio and Wearables › Audio, smartwatches and wearables"],
+ ["Green Max Trading", "Business Services › B2B Marketplaces and Distribution › Other B2B trade"],
+ ["Grow Kirana", "Business Services › B2B Marketplaces and Distribution › Kirana and FMCG distribution"],
+ ["Habhit Wellness Pvt Ltd", "Drinks › Juices › Coconut water"],
+ ["Happibo", "Food › Baby and Kids Food › Baby food"],
+ ["Happy Mango", "Toys and Games › Toys › Learning kits and board games"],
+ ["Helium Air", "Consumer Appliances › Home Appliances › Fans, coolers and home appliances"],
+ ["IBA craft", "Apparel and Footwear › Fashion Brands and Marketplaces › Multi-category fashion brands"],
+ ["InGo", "Other › Electric Vehicles and Auto › Electric vehicles, batteries and auto parts"],
+ ["Ivana", "Personal Accessories › Jewellery › Lab-grown diamonds and fine jewellery"],
+ ["IVF centre", "Health › Healthcare Services › Fertility and IVF"],
+ ["JustHuman", "Personal Care › Skin Care › Skincare brands"],
+ ["Kefi Organics", "Drinks › Tea › Tea and herbal tea"],
+ ["Keya Seth AromaTherapy", "Home › Incense and Devotional › Candles and home fragrance"],
+ ["Kombucha Brewers India Pvt. Ltd", "Drinks › Health Drinks › Kombucha and gut-health drinks"],
+ ["Lenphor", "Cosmetics › Makeup › Face, eye and lip makeup"],
+ ["LimitedXDrops", "Personal Accessories › Other Accessories › Belts, scarves and other accessories"],
+ ["Luca (Chocolates)", "Food › Chocolate and Candy › Chocolate"],
+ ["Mama Mia", "Food › Ice Cream and Desserts › Ice cream and frozen desserts"],
+ ["MFN", "Sports › Sports Tech and Coaching › Sports tech and fan platforms"],
+ ["Millet Capital", "Food › Staples › Flour, rice, pulses and millets"],
+ ["My Mandi", "Consumer Services › Online Marketplaces › Multi-category marketplaces"],
+ ["Nirvasa Healthcare Pvt. Ltd", "Health › Healthcare Services › Online health and telemedicine"],
+ ["Nothing Before Coffee", "Consumer Services › Restaurants and Cafes › Cafes, tea and coffee chains"],
+ ["NUBU", "Food › Other Food › Mixed food range"],
+ ["O2 Nails", "Consumer Services › Beauty and Home Services › Salons, spas and beauty services"],
+ ["Oh! Makhana", "Food › Snacks › Popcorn and makhana"],
+ ["Paushtaa", "Food › Other Food › Mixed food range"],
+ ["Periwinkle Fashion", "Apparel and Footwear › Fashion Brands and Marketplaces › Multi-category fashion brands"],
+ ["Pharma Branded Generics", "Health › Medicines and Devices › Pharmacy and medicines"],
+ ["Plain Sailing", "Personal Accessories › Stationery and Gifts › Stationery and school supplies"],
+ ["Pokerhigh", "Toys and Games › Video Games › Fantasy sports and real-money games"],
+ ["Project Ayurveda", "Health › Ayurveda and Herbal › Ayurvedic products"],
+ ["Project Brew", "Consumer Services › Restaurants and Cafes › Vending and office food"],
+ ["Replacing Plastic Fork and Spoons", "Business Services › Contract Manufacturing and Packaging › Packaging"],
+ ["Rings and I", "Personal Accessories › Jewellery › Fashion jewellery"],
+ ["RookTook", "Toys and Games › Video Games › Gaming and e-sports"],
+ ["Sadatn", "Personal Care › Multi-category Personal Care › Personal care brands"],
+ ["Sandwizza", "Consumer Services › Restaurants and Cafes › Restaurants and QSR chains"],
+ ["SanNap", "Personal Care › Feminine Hygiene › Pads, tampons and period care"],
+ ["Savr+", "Business Services › Marketing and Advertising › Loyalty, rewards and research"],
+ ["Shades Of You", "Apparel and Footwear › Fashion Brands and Marketplaces › Multi-category fashion brands"],
+ ["Shophop", "Food › Healthy and Diet Food › Functional and health foods"],
+ ["Sleep Love", "Apparel and Footwear › Innerwear and Sleepwear › Sleepwear and loungewear"],
+ ["SMUSH", "Personal Care › Bath and Body › Soaps, body wash and hygiene"],
+ ["Sola", "Personal Accessories › Jewellery › Lab-grown diamonds and fine jewellery"],
+ ["Spunge", "Health › Supplements and Nutrition › Vitamins and daily supplements"],
+ ["Standard new", "Consumer Services › Events and Entertainment › Video, news and content platforms"],
+ ["Stork & Co", "Apparel and Footwear › Women's Wear › Plus size and maternity"],
+ ["Svarochi", "Consumer Electronics › Smart Home › Home automation"],
+ ["T9L Venture Studio", "Other › Other Business › Holding companies, funds and unusual businesses"],
+ ["THEGOT HOSPITALITY", "Consumer Services › Restaurants and Cafes › Cafes, tea and coffee chains"],
+ ["Try & Buy", "Business Services › Retail and Commerce Tech › Store and e-commerce software"],
+ ["Unniyarcha Design", "Personal Accessories › Jewellery › Lab-grown diamonds and fine jewellery"],
+ ["VibeWire", "Consumer Services › Events and Entertainment › Video, news and content platforms"],
+ ["Whatr", "Drinks › Water › Packaged and functional water"],
+ ["WholeScale", "Business Services › B2B Marketplaces and Distribution › Kirana and FMCG distribution"],
+ ["Yellow Naturals", "Personal Care › Multi-category Personal Care › Natural and organic personal care"]
+];
+/* contacts: [group, [[name, the company they came with]]] */
+const UNKNOWN=[
+ ["Only a personal email address",[
+  ["Abhiyug", "Fraghill"],
+  ["Aditi Randev", "Nootie"],
+  ["Agoenka", "Zwende"],
+  ["Akshaymahendru", "Nootie"],
+  ["AMDP ADVISORS", "La' Forte"],
+  ["Anirudh Agarwal", "Strom Motors"],
+  ["Ankul Maheshwari", "BabyChakra"],
+  ["Anup Parashar", "Holistic"],
+  ["Ashish Khetan", "Doco"],
+  ["Ashish Khetan", "House Of Makeup"],
+  ["Ashish Khetan", "House Of Makeup"],
+  ["Ayventures", "Mitra"],
+  ["Ayventures", "Momomia"],
+  ["Ayventures", "Monika Alcobev Limited"],
+  ["Bhanu Prakash", "The Coffee Project"],
+  ["C Khushbu", "Fabb6"],
+  ["Chandan Varshney", "Only Hydroponics"],
+  ["ClearNasal INDIA", "ClearNasal"],
+  ["DAKSH Ventures", "OPIN"],
+  ["Esther Couture", "Esther"],
+  ["Gaurav Gaggar", "Pokerhigh"],
+  ["Geeta Sharma", "PowerSutra"],
+  ["Harshvardhan Rajgarhia", "Sanjeevani"],
+  ["Himanshu Wardhan", "Thevasa"],
+  ["Hitesh Dhingra", "Lorazzo"],
+  ["Khanna Himanshu", "Six Yard Story"],
+  ["Kunalraj Chhabra", "WelcomeCure"],
+  ["Madhukar Bhardwaj", "ProJyotish"],
+  ["Mangala Nadig", "Arali Herbals"],
+  ["Mann Sareen", "WASSET"],
+  ["Melvika Sequeira", "ShowMe"],
+  ["Mukesh Lamba", "Kirana247"],
+  ["Neel Pattni", "Odette"],
+  ["Neeraj Garg", "Strom Motors"],
+  ["Next Level Ventures", "WASSET"],
+  ["Niche ONE", "Niche One"],
+  ["Nitesh Prakash", "O'be Cocktails"],
+  ["Nitin Bhatia", "Edyoo"],
+  ["Njammi", "Project Ayurveda"],
+  ["Om Kedia", "Denzour"],
+  ["Piyush keshari", "Momomia"],
+  ["Piyush keshari", "Monika Alcobev Limited"],
+  ["Prateek Garg", "Styched"],
+  ["Qshot Energise", "QSHOT"],
+  ["Rahul Jain", "Rashki"],
+  ["Rahul Johar", "Oxbow"],
+  ["Rahul Parakh", "RawRX"],
+  ["Rajat Upadhyaya", "AC Doctor"],
+  ["Rajbir Sethi", "Thiklok"],
+  ["Ramanathan Girish", "ClearNasal"],
+  ["Ravi Raj", "Enspiro"],
+  ["Ravpreet Ganesh", "Taabur"],
+  ["Rishabh Kaul", "Burnlab"],
+  ["Ruchika Tripathi", "AweLive"],
+  ["Sahil Mittal", "SKNZ"],
+  ["Saleem", "Ador"],
+  ["Samita Dang", "Memaw"],
+  ["SANDIPAN GHOSH", "ASAP"],
+  ["Sanjeev Kakar", "Punnyadhara"],
+  ["Sarthak Ahuja", "Nootie"],
+  ["Satyendra Singh", "The Coffee Project"],
+  ["Saurabh Gupta", "Ipank X-bute"],
+  ["Shantanudugar", "Fraghill"],
+  ["Shilpa RameshRamani", "Mynima"],
+  ["Shivani Popat", "Rashki"],
+  ["Siddharth Bhagat", "AweLive"],
+  ["SKNZ Activewear", "SKNZ"],
+  ["Suhail Sameer", "Enspiro"],
+  ["Sunita Bhasin", "Premium candle"],
+  ["Tej Kapoor", "Scrubsy"],
+  ["Utpal", "Indic Wisdom"],
+  ["Vaibhav Sachdeva", "Groovy"],
+  ["Vidya Nataraj", "10 Grams"]]],
+ ["A work email we couldn't place",[
+  ["Aakrit Vaish", "Naksh"],
+  ["Abhishek Jha", "Hippoo"],
+  ["Abhishek Sharma", "Thiklok"],
+  ["Abinash Saikia", "Vita"],
+  ["Aishwarya Baskaran", "Strive"],
+  ["Akshay Khandelwal", "DFX World"],
+  ["Aman Verma", "Berrylush"],
+  ["Archit Vijoy", "My Milestones"],
+  ["Arjun Balaji", "Gourmet Garden"],
+  ["Arthi Deiva", "Strive"],
+  ["Ashish Kumar (Near.Store)", "Ekasta"],
+  ["Chinmoy Mallick", "WNW"],
+  ["Danish Kakar", "Punnyadhara"],
+  ["Darshan Kapso", "Anveshan"],
+  ["Deepak Tomar", "SportsHub"],
+  ["Ewa Johar", "Oxbow"],
+  ["Info", "Supercluster"],
+  ["Ishita Sawant", "SkinQ"],
+  ["Jagadeesan Kumar", "Evolved foods"],
+  ["Janam Mehta", "The Boring Company"],
+  ["Jithender Kalluri", "Vdomax"],
+  ["Komal Hiranandani", "Dolce Vee"],
+  ["Kunjan Chikhlikar", "House of Masaba"],
+  ["Lakshay Jain", "KC Foods"],
+  ["Medha", "No Filter"],
+  ["Navin Dalmia", "Stone Sapphire"],
+  ["Nikhil (Datakatalyst)", "Hippoo"],
+  ["Pooja Jauhari", "EmoMee"],
+  ["Prasad Duvvuri", "Greater Goods"],
+  ["Prasad Narasimhan", "Froot Root"],
+  ["Prasanna Rengarajan", "HyugaLife"],
+  ["Prathamesh Dembla", "The Coffee Project"],
+  ["Prince Kapoor", "Plush"],
+  ["Priyanshu Kedia", "BookmyBai"],
+  ["Radhika", "10 Grams"],
+  ["Rahul Chowdhury", "Supercluster"],
+  ["Rahul Johar", "Oxbow"],
+  ["Rajeev Manjrekar", "Hippoo"],
+  ["Rashmi Kadam", "HyugaLife"],
+  ["Ravinder Singh", "Nyasaa Retail"],
+  ["Rithish Kumar", "PeeSafe"],
+  ["Ronak Jaju", "SportsHub"],
+  ["Sachin Parikh", "HyugaLife"],
+  ["Samit Khanna", "DFX World"],
+  ["Sarah Sarosh", "Implse"],
+  ["Saroj Patnaik", "Terra Origin"],
+  ["Sarvesh Bansal", "Bharatsure"],
+  ["Satish Negi", "Brekkie"],
+  ["Siddharth Sah", "Dolce Vee"],
+  ["Snehal Deshpande", "BabyChakra"],
+  ["Sujatha Duvvuri", "Greater Goods"],
+  ["Suparn goel", "Satvacart"],
+  ["Tarun", "O'be Cocktails"],
+  ["V G", "No Filter"],
+  ["Varun Duggirala", "EmoMee"],
+  ["Vedang Patel", "Rashki"],
+  ["Vijay", "Wings"],
+  ["Vikas Bagaria", "PeeSafe"],
+  ["Yakub Parekh", "No Filter"]]],
+ ["No email address",[
+  ["Aakaash Sultanpete Raju", "Miracle Drinks"],
+  ["Abhishek Shah", "Bold Care"],
+  ["Founders - Sameer and Viraj", "InACan"],
+  ["Hironmoy Gogoi", "Gaon Ka Khana"],
+  ["Ishween Anand", "Nyassa"],
+  ["Jasjit Makol", "AirBuy"],
+  ["Karan Jain", "Mountainor"],
+  ["Kingshuk Ray", "Morselo"],
+  ["Lalit", "Ellementary"],
+  ["Mudit Shivendra", "MiPhoria"],
+  ["Nitin Vyakaranam", "ArthaYantra"],
+  ["Pawandeep Sahni", "Culinary Collections"],
+  ["Rameswar Misra", "Turmswear"],
+  ["Riddhi Mehta", "Ayorma"],
+  ["Rishit Sanghvi", "Eat Anytime"],
+  ["Rubeina Karachiwalla", "Ruby's Organics"],
+  ["Sambuddha Bhattacharya", "Lemonade"],
+  ["Shalabh Gupta", "Kiva"],
+  ["Shekhar Sahu", "GlowRoad"],
+  ["Shivani", "Rashki"],
+  ["Venkat potlurri", "My Wonder"],
+  ["Vineesh Chadha", "Turmswear"]]]
+];
+const LIKELY=[
+ ["Founder",[
+  ["7s Club", "7's Club"],
+  ["7Sclubcigarette", "7's Club"],
+  ["Aaquib", "8080 Coffee"],
+  ["Abhineet Kumar", "Rocket Health"],
+  ["Abhishek Chauhan", "Amaara"],
+  ["Abhishek JP", "Ledikeni"],
+  ["Abhishek Krishn", "Vesta Eldercare"],
+  ["Abhishikth Sattaluri", "Cycle Circle"],
+  ["Aditya Sanghavi", "Snackible"],
+  ["Admin", "Amiy Naturals"],
+  ["Agam Gupta", "Alepa"],
+  ["Ajay M", "Frontier"],
+  ["Akanksha Khanna", "Flip Slide"],
+  ["Akanksha Modi", "Roots and Herbs"],
+  ["Akshat Saxena", "Velvet"],
+  ["Amaira Herbals", "Amaira Herbals"],
+  ["Amarpreet", "Good Monk"],
+  ["Amit Dutta", "TeaMonk"],
+  ["Amit Lakhwani", "Appu Social"],
+  ["Amittyagi", "Neuherbs"],
+  ["Anand Nagarajan", "Shaka Harry"],
+  ["Anand Patel", "The Real Man"],
+  ["Aniruddhsingh", "Testmint.ai"],
+  ["Anirudh. Capitaldesk", "Mannlich"],
+  ["Anish Mahajan", "Athlore"],
+  ["Ankit Kumar", "Trice"],
+  ["Ankur", "Jimmy's Cocktails"],
+  ["Anuj Bali", "Construmart"],
+  ["Anup Sudhendranath", "GoMedii"],
+  ["Anupam Singh", "Prakrta"],
+  ["Anurag Rawat", "Oveo Snacks"],
+  ["Anvith Ba", "ŌRANGÈ"],
+  ["Arindam Mukhopadhyay", "The Lobby Store"],
+  ["Arpit", "Elunor"],
+  ["Arun Chandra", "Big Mama"],
+  ["Ashish", "DailyGK"],
+  ["Ashish", "Testmint.ai"],
+  ["Ashwajeet Singh", "Dejunk"],
+  ["Babasaheb Pardhe", "Aras Agro Private Limited"],
+  ["Bhaskar Majumdar", "ClearDekho"],
+  ["Bhuman Dani", "Guiltfree"],
+  ["Chinmoy Mallick", "Truweight"],
+  ["Chirag Gupta", "KhetiM"],
+  ["Dang", "Dang"],
+  ["Deepender Singh", "Swizzle"],
+  ["Deshna", "Yours Truly"],
+  ["Desiree", "Disguise Cosmetics"],
+  ["DEVRI", "Devri (ethnic-wear D2C)"],
+  ["Dippul", "Chandigarh Roller Flour Mills Pvt Ltd"],
+  ["Divyam Kukreja", "Hack Daily"],
+  ["DNS India", "DNS Global Foods"],
+  ["Dr Parvathy Sabu", "Yadasutra"],
+  ["Dr Priyanka", "Knecct"],
+  ["Dsjrfitness", "DSJR Fitness"],
+  ["Dushyantrajsapra", "Feel Mighty"],
+  ["Eashan Kiwalkar", "Opus Pet"],
+  ["ebo Solutions", "EBO"],
+  ["Fin-Wondrous Consultancy", "SurfaceLife"],
+  ["Finance Care", "FIMS"],
+  ["Flour Works", "FlourWorks"],
+  ["Gaurav", "Polkapop"],
+  ["Gaurav Panakel", "Narciss"],
+  ["Gautam Chopra", "Feel Mighty"],
+  ["Gautamchopra", "Feel Mighty"],
+  ["Gcloud", "Testmint.ai"],
+  ["Greenapplehygiene", "Xynol (R)"],
+  ["Hans Vivek", "Vya Naturals - MSM Box"],
+  ["Harsh Gadia", "Waffle House"],
+  ["Harshaa", "Satliva"],
+  ["Harshvardhan Modi", "Vedic Line"],
+  ["Harsimarbir Singh", "beatXP"],
+  ["Hemant Raulo", "UrbanGabru"],
+  ["Himanshu", "Pro Dough"],
+  ["Hitesh Kumar", "Outzidr"],
+  ["Indian Walker", "Indian Walker"],
+  ["Indrajit Pakrasi", "Zeus FoodTech"],
+  ["Info Admin", "GSBPathy"],
+  ["Ingit Anand", "Royal Beans"],
+  ["Jareer Samad", "Banana"],
+  ["Jatmaz", "Bistro57"],
+  ["Jinesh Doshi", "Amrosia"],
+  ["Jyotsana Malhotra", "Stork & Co"],
+  ["Karan Bhardwaj", "Xlens"],
+  ["Karan Kumar", "Bistro57"],
+  ["Kaushal Pratap", "Shepherd for Men"],
+  ["Kedar Mistry", "Yours Truly"],
+  ["Keshav K", "Sameday Dentistry"],
+  ["Krish Gulati", "BWell"],
+  ["Kuldeep R", "MyChoco"],
+  ["Lakshmana Perumal", "Mi Labs"],
+  ["Lalit Advani", "Spruce Shaving Club"],
+  ["Laukik Bothara", "Snowlan Epicure"],
+  ["Manan Bhatt", "Faymylk"],
+  ["Mannar", "18herbs"],
+  ["Mayank Gupta", "To Be Healthy - TBH"],
+  ["Melvika S", "Flourpicker"],
+  ["Mitali Tandon", "Morning Fresh"],
+  ["Mohit Goel", "Vedic Cosmoceuticals"],
+  ["Nagendrapal Singh", "Aaranyaa"],
+  ["Namit", "Neuherbs"],
+  ["Naresh", "Abrazo"],
+  ["Neeraj Tahlan", "Aringel"],
+  ["Nikunj Singhania", "Shimmer"],
+  ["Nirav Kadakia", "Fender"],
+  ["Nishant", "Testmint.ai"],
+  ["Nitin Gera", "Fraazo"],
+  ["Popman India", "POPMAN"],
+  ["Prajnay Garg", "Darkins Chocolate"],
+  ["Pranav Tyagi", "SENSEnuts"],
+  ["Praney Bhargav", "Ourth"],
+  ["Prashant Shankarrao Choudhari", "Gazato"],
+  ["Prateek Bansal", "Fairdeal market"],
+  ["Prateek Vaid", "Oh Fudge!"],
+  ["Prathi Tandon", "Fitcircle Oziva"],
+  ["Puja Sharma", "Faymylk"],
+  ["R V", "Soothys"],
+  ["Raajhivv", "Xynol (R)"],
+  ["Raghav Sood", "Skin Elements"],
+  ["Rahul Chavan", "Red Gorillas"],
+  ["Rahul Kale", "Sadatn"],
+  ["Rahul Pandey", "BatcavesPopcorn"],
+  ["Rahul Siddhu", "DailyGK"],
+  ["Raj Shamani", "Curaa Home"],
+  ["Rajesh Irk", "YLanes"],
+  ["Raju Kumar", "PetsGo"],
+  ["Ramzan Shaikh", "The Real Man"],
+  ["Ranopriyo Choudhury", "Dayso"],
+  ["Raujeev", "Pure Naturals"],
+  ["Raunak", "Zostel"],
+  ["Ridhi Gambhir", "Furrden"],
+  ["Ridhima Chopra", "Kakcho"],
+  ["Rishi Ellure", "Neesh"],
+  ["Rishi Modi", "Healthyhey"],
+  ["Rohit Nandwani", "Hammer"],
+  ["Rucha Walawalkar", "Appa Club"],
+  ["Sachin Adawade", "Nutrisnacksbox"],
+  ["Sahil Mehta", "Morpheme Remedies"],
+  ["Saibal Banerjee", "banner & Co"],
+  ["Sajal Kumar", "Pro Dough"],
+  ["Sambitdash", "Stroom"],
+  ["Sarthak Taneja", "Skin Elements"],
+  ["Satyakam Chawla", "WOWX"],
+  ["Seshadri Bharathan", "Nutrisum"],
+  ["Seshadri Bharathan", "On2Cook"],
+  ["Seshadri Bharathan", "Wellbi"],
+  ["Shahzad Anklesaria", "Ambriona Chocolates"],
+  ["Shaker Dixit", "Amealio"],
+  ["Sheetal Swaroop", "Cocosutra"],
+  ["Shivam Chawla", "SUPR Water"],
+  ["Shreeyash Thorat", "Damya Foods"],
+  ["Shrey Gupta", "FlxHo"],
+  ["Shwetagagarwal", "FIMS"],
+  ["Shwetark Tripathi", "Stroom"],
+  ["Siddharth Ramasubramanian", "Hello Tempayy"],
+  ["Siddharth Suchde", "Azani"],
+  ["Sidharth Pande", "Soothys"],
+  ["Sidharthpande13", "Soothys"],
+  ["Silus Chintapalli", "WINDO"],
+  ["Souvik Sircar", "Knecct"],
+  ["Spicenatura Foodtech", "Laajawab"],
+  ["Suhail Sameer", "Faymylk"],
+  ["Sunny Garg", "Amaara"],
+  ["Surbhi Qwaiting", "Salonist"],
+  ["Swathi", "Edibliss"],
+  ["Tarun Joshi", "VanityCask"],
+  ["Team Ciel", "Soothys"],
+  ["Tej Kapoor", "ONI"],
+  ["Thelobbystoree", "The Lobby Store"],
+  ["Tk", "ONI"],
+  ["Udit Chawla", "Ayuzera"],
+  ["Vandana Tolani", "Bountiful Foods"],
+  ["Vandana Tolani", "Medical Sathi"],
+  ["Vani Chugh", "D'Chica"],
+  ["Vanshi204", "Yadasutra"],
+  ["Vb", "Deve Herbs"],
+  ["Vikram Jain", "Theatre"],
+  ["Vinay Kothari", "GoDesi"],
+  ["Viral Thakker", "eBZaar"],
+  ["Vishal Singh", "Benoit Fashion"],
+  ["Vivek Mohan", "Vedic Delite"],
+  ["Vivek.nawathe", "HomeChefs"],
+  ["Yannick Rebello", "BioFizz"],
+  ["Yatin Dua", "Calibar"],
+  ["YFLHome Support Team", "Curaa Home"],
+  ["Zazo IT", "Knecct"]]],
+ ["Professional services",[
+  ["Aarti M", "Yuni"],
+  ["Abhishek Gupta", "Riyalto"],
+  ["Abhishikth Sattaluri", "Care Allianz"],
+  ["Aditya Mittal", "Spotted Cow"],
+  ["Aditya Sahai", "GoBillion"],
+  ["Agoenka", "Organic Mandya"],
+  ["Ajmera Manoj", "Daalchini"],
+  ["Alok Ranjan", "GAON"],
+  ["Amit Aggarwal (Wodehousecapital)", "Sab ka Dentist"],
+  ["Amol Garg", "ID"],
+  ["Anand Khismatrao", "Project Elixir"],
+  ["Anil Matthews", "Feast QSR"],
+  ["Anjan Goswami", "MyPetz"],
+  ["Ankita Parihar", "MyPetz"],
+  ["Ankul Maheshwari", "Bulbul"],
+  ["Ankur Singla", "Project Elixir"],
+  ["Anujbatra", "Winni"],
+  ["Anup Meher", "Style Dotty"],
+  ["Anurag", "Avnide"],
+  ["Anurag Jain", "Earthy Tales"],
+  ["Anushka Mathur", "Almora Botanicals"],
+  ["Arun Kumar", "Lil Goodness"],
+  ["Ashish", "Mazenta"],
+  ["Atharv Cty", "MyORL Care"],
+  ["Attahariom Info", "HOAC Foods"],
+  ["Atul Chawla", "Modern Bazaar"],
+  ["Atul Chawla", "UDUPI CAFE"],
+  ["Avik D", "HOAC Foods"],
+  ["Avinash Gautam", "Silvan"],
+  ["Ayventures", "Ezimart"],
+  ["Ayventures", "Shopdunia"],
+  ["Bharath Rao", "Just My Roots"],
+  ["Bhaskar Majumdar", "Bon Aiyu"],
+  ["Darshil Kanungo (Wavelengthpartners)", "Spunge"],
+  ["Deeksha", "Munchhonn"],
+  ["Deep Lodharia", "All That Dips"],
+  ["Deepak Kumar", "Good Flipping Burgers"],
+  ["Deepak Kumar", "Sweet Karam Coffee"],
+  ["Deepanshu Rawat", "Spotted Cow"],
+  ["Dharmesh Choudhary", "Berkowits"],
+  ["Dheeraj Jain", "PeeSafe"],
+  ["Divyakshi Satija (Aurumequity)", "ID"],
+  ["Divyam Kukreja", "Bon Aiyu"],
+  ["Divyam Kukreja", "Supply6"],
+  ["Gaurav Davda", "Texas"],
+  ["Gaurav Sinha", "IVF centre"],
+  ["Harsh Dalal", "Shunya"],
+  ["Harsh Gadia", "Nova Nova"],
+  ["Harshwardhan Saklecha", "Food B2B co"],
+  ["Hersh Gulati", "Huts and Looms"],
+  ["Info Ivanajewels", "Ivana"],
+  ["Investmentbanking", "Project Ayurveda"],
+  ["IRA Deals", "Tru Bike"],
+  ["Jayesh Bothra", "Right4Paws"],
+  ["K Patil", "MyORL Care"],
+  ["Karan Jain", "Baby Joy"],
+  ["Karan Jain", "Louis Stitch"],
+  ["Kawalpreet Kaur", "JustHuman"],
+  ["Kawalpreet Kaur (Swanrose)", "JustHuman"],
+  ["Keshav Loomba", "Loyyal"],
+  ["Kinshuk Mishra", "Awenest"],
+  ["Krish", "Project Encore"],
+  ["Krish Gulati (Caydicapital)", "Zimmer Aufraumen"],
+  ["Lavish Veda - IRA", "Tru Bike"],
+  ["Madhu Sarma", "Jelly Belly"],
+  ["Mahak Jain", "Brainiacs"],
+  ["Mahak Jain", "Wild Water"],
+  ["Malini Adapureddy", "Ecoright"],
+  ["Manasvi", "ChefKart"],
+  ["Manish Kumar Pandey", "Sanjeevani"],
+  ["Manoj Gautam", "IVF centre"],
+  ["Mansy Chandrachud", "Cloud Tailor"],
+  ["Melvika S", "A Curve Story"],
+  ["Melvika S", "Restly"],
+  ["Melvika S", "SoupX"],
+  ["Mihir Kapadia", "Sab ka Dentist"],
+  ["Mihir Mehta (Wavelengthpartners)", "Spunge"],
+  ["Mohit Fresh2All", "Fresh2all"],
+  ["Namrata Dingra", "Mama Mia"],
+  ["Narayanan Swaminathan", "Project Ayurveda"],
+  ["Navarunb", "Cutis Consumer"],
+  ["Nehapulyani05", "Elemnt"],
+  ["Nehapulyani05", "Flutrr"],
+  ["Nikhil Bhandarkar", "Shaka Harry"],
+  ["Nishant Gupta", "shemade"],
+  ["Nitin Gupta", "CrownIt"],
+  ["Nitin Sarna", "Pokerhigh"],
+  ["Passi Ankush", "Addveda"],
+  ["PE Partners", "Rosemoore"],
+  ["Prateek Garg", "Kuik"],
+  ["PRATEEK LODHA", "Speed Kitchen"],
+  ["Professional", "Opp"],
+  ["Purnima Rao", "Fresh2all"],
+  ["Radhika Mahalle", "ChefKart"],
+  ["Rahul Jain", "Zodiac.ai"],
+  ["Rajeev Manjrekar", "ChefKart"],
+  ["Rajesh", "Mazenta"],
+  ["Rajesh Bhura", "Right4Paws"],
+  ["Ravi", "GameEon Studios"],
+  ["Ravi Bhatia", "Glamplus"],
+  ["RBSA Mahendra Pamnani", "Project Brew"],
+  ["Rishabh Bhura", "Right4Paws"],
+  ["Rishabh Gupta", "Axiom Ayurveda"],
+  ["Rishabh Vaidya", "Sab ka Dentist"],
+  ["Rishi Kohli", "KrishiHub"],
+  ["Roshini Jaiswal", "JustHuman"],
+  ["S", "Plumebeauty"],
+  ["Saabgunthapar", "SNNYLO"],
+  ["Saket Dhankar", "Haus & Kinder"],
+  ["Samastahlawat5", "Prabhubhakti"],
+  ["Sambitdash", "HOAC Foods"],
+  ["Sameer Agrawal", "Cococart"],
+  ["Sameer Shetty", "Bombax"],
+  ["Samyak", "Pure and Sure"],
+  ["Sandeep Sharma", "Almora Botanicals"],
+  ["Sandeep Shetty", "TurfsnMeals"],
+  ["SANDIPAN GHOSH", "Gunmetal Stitches"],
+  ["Sanjay Bansal", "ID"],
+  ["Sanjeevbishnoi2014", "Munchhonn"],
+  ["Sanket", "Scandalous Foods"],
+  ["Sanskar Aggarwal", "The Formal Club"],
+  ["Santosh Patra", "Tulips India"],
+  ["Sarita Shettytnm", "TurfsnMeals"],
+  ["Saswota Dey", "GameToAuction"],
+  ["Saurabh Ahuja", "Roastea"],
+  ["Shailender Thakur", "Alive Wellness"],
+  ["Shambhu Das", "Right4Paws"],
+  ["Shankar", "Focus Prism"],
+  ["SHANTANU SHEOREY - JJ School of Arts", "TOSG - The One School Goa"],
+  ["Sharad Pandya", "GameEon Studios"],
+  ["Shiv Dayal", "Spotted Cow"],
+  ["Shivam Dua", "Hair Originals"],
+  ["Shobhit Aggarwal", "Manjha"],
+  ["Shom Jagtiani Mumbai & Dxb (abso)", "SkyEc"],
+  ["Shreya Gupta", "Avnide"],
+  ["Sidharth Pande", "Artinci"],
+  ["Sidharthpande13", "Artinci"],
+  ["SONALI ARORA", "Shopdunia"],
+  ["Thecanyinkitchen", "Every Piece Meat"],
+  ["Vaidant Jain", "RM Retail"],
+  ["Vaishali Jhaveri- Intellex Mumbai", "Bhoj Masale"],
+  ["Vandana Tolani (Convanto)", "Ecocrest"],
+  ["Vanshi204", "Ivana"],
+  ["Vanshi204", "Prabhubhakti"],
+  ["Vineet Neeraj", "Yuni"],
+  ["Vipin Bhaskar", "Sab ka Dentist"],
+  ["Vishal Rastogi", "Doozy Happy Nature"],
+  ["Vishesh Verma", "Feast QSR"],
+  ["Vivek Rao India", "Fresh2all"],
+  ["Vivek Sharma", "Recode"],
+  ["Work", "Iba Halal"]]],
+ ["Investor",[
+  ["Aakash Vaghela", "Evocus"],
+  ["Abhijeet Bhandari", "Fabbox"],
+  ["Amit", "Urban Khichdi"],
+  ["Ankul Maheshwari", "Kenko Health"],
+  ["Arun Uday", "Smyl"],
+  ["Bachi Pullela", "Joybean"],
+  ["Debartha Banerjee", "Sampurn(e)arth Environment Solutions"],
+  ["Deepak Jain", "Brewtown"],
+  ["Dheeraj Jhawar", "Farmogo"],
+  ["Gobind Sayal", "Range"],
+  ["Krishna Reddy", "LensFit"],
+  ["Mayank Gupta (Tobehonest)", "TBH"],
+  ["Narayanan KS", "Fabbox"],
+  ["Nitin Bhatia", "FutureCure"],
+  ["Rahul Sarangi", "FoodLooking"],
+  ["Raj Maharia", "Green Max Trading"],
+  ["Sandeep Agarwal", "Farmogo"],
+  ["Sk", "FutureCure"],
+  ["Sreejith Moolayil", "Feetapart"],
+  ["Subhashish Bharuka", "Nutty Fox"],
+  ["Sudarshan Gangrade", "KrishiHub"],
+  ["Tanvi Jain", "NEET"],
+  ["Vinay Jain", "Brewtown"],
+  ["Vivek Jhorar", "BlackBow"]]]
+];
+const people=G=>G.map(g=>`<h3>${esc(g[0])} · ${g[1].length}</h3><ul class="rows">${g[1].map(c=>`<li><b>${esc(c[0])}</b><span>${esc(c[1])}</span></li>`).join("")}</ul>`).join("");
+/* a level name; its number opens the companies placed there */
+const num=(x,...at)=>`<button type="button" class="ct" data-at="${at}" aria-expanded="false" aria-label="${q(x[0])}, ${x[1]} ${x[1]===1?"company":"companies"}"><span>${q(x[0])}</span><i>${x[1]}</i></button>`;
+const LISTS={
+ unknown:["154 contacts we can't place","The person on the left, the company they came with on the right.",()=>people(UNKNOWN)],
+ likely:["360 contacts to look at","Grouped by the tag we gave. The company they came with is on the right.",()=>people(LIKELY)],
+ need:["45 companies with no industry yet","Old Dealflow has only the name for these.",()=>`<ul class="cols">${NEED.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`],
+ check:["87 companies to look at","Each one with the industry we gave it: L1 › L2 › L3.",()=>`<ul class="rows">${CHECK.map(c=>`<li><b>${esc(c[0])}</b><span>${esc(c[1])}</span></li>`).join("")}</ul>`],
+ names:["All the L2 and L3 names","L2 on the left, its L3 names on the right. Click any number to see its companies.",()=>TREE.map((s,a)=>`<section><h3>${num(s,a)}</h3><ul class="lv">${s[4].map((g,b)=>`<li>${num(g,a,b)}<div>${g[3].map((p,c)=>num(p,a,b,c)).join("")}</div></li>`).join("")}</ul></section>`).join("")]
+};
+const dlg=$("dlg");
+document.querySelectorAll("[data-list]").forEach(b=>b.addEventListener("click",()=>{const l=LISTS[b.dataset.list];$("dlgT").textContent=l[0];$("dlgS").textContent=l[1];$("dlgB").innerHTML=l[2]();dlg.showModal();$("dlgB").scrollTop=0}));
+/* the companies behind a number: they open under its row, one number at a time */
+$("dlgB").addEventListener("click",e=>{
+ const b=e.target.closest(".ct");if(!b)return;
+ const box=$("dlgB"),top=x=>x.getBoundingClientRect().top,y=top(b),shut=b.getAttribute("aria-expanded")==="true";
+ const [i,j,k]=b.dataset.at.split(","),s=TREE[i],g=j&&s[4][j],p=k&&g[3][k],x=p||g||s;
+ box.querySelectorAll(".co").forEach(n=>n.remove());
+ box.querySelectorAll('.ct[aria-expanded="true"]').forEach(n=>n.setAttribute("aria-expanded","false"));
+ let co=null;
+ if(!shut){
+  const parts=p?[p]:g?g[3]:s[4].map(g=>[g[0],g[1],g[3].flatMap(p=>p[2]).sort((a,b)=>a.localeCompare(b,"en",{sensitivity:"base"}))]);
+  co=document.createElement("div");co.className="co";co.setAttribute("role","group");co.setAttribute("aria-label","Companies in "+x[0]);
+  co.innerHTML=`<p>${q(x[0])}<span>${x[1]} ${x[1]===1?"company":"companies"}</span></p>`+parts.map(t=>(parts.length>1?`<h4>${q(t[0])}<span>${t[1]}</span></h4>`:"")+`<ul>${t[2].map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`).join("");
+  if(g)b.closest("li").append(co);else b.parentElement.after(co);
+  b.setAttribute("aria-expanded","true");
+ }
+ /* keep the clicked number in place, then bring its list into view */
+ box.scrollTop+=top(b)-y;
+ const start=top(b.closest("section"))-top(box);if(!g&&start<0)box.scrollTop+=start;
+ if(co){const d=Math.min(co.getBoundingClientRect().bottom-box.getBoundingClientRect().bottom+16,top(b)-top(box)-56);if(d>0)box.scrollBy({top:d,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+});
+$("dlgX").addEventListener("click",()=>dlg.close());
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+
+/* ---------- sector pills ---------- */
+const keys=(box,sel)=>box.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const k=[...box.children],c=k.findIndex(b=>b.getAttribute("aria-selected")==="true"),n=(c+(e.key==="ArrowRight"?1:k.length-1))%k.length;sel(n);k[n].focus()});
+const mark=(box,i)=>[...box.children].forEach((b,j)=>{b.setAttribute("aria-selected",String(j===i));b.tabIndex=j===i?0:-1});
+const it=$("itabs");
+it.innerHTML=TREE.map(s=>`<button type="button" role="tab">${esc(s[0])}<span>${s[1]}</span>${s[3]?`<em class="tag" style="font-style:normal">New</em>`:""}</button>`).join("");
+const pickL1=i=>{mark(it,i);drawL1(i)};
+it.addEventListener("click",e=>{const b=e.target.closest("button");if(b)pickL1([...it.children].indexOf(b))});
+keys(it,pickL1);pickL1(0);
+
+/* ---------- the two topics ---------- */
+const sw=$("sw"),IDS=["industry","contacts"];
+const open=(i,jump)=>{
+ mark(sw,i);
+ IDS.forEach((id,j)=>{$("p-"+id).hidden=j!==i});
+ if(jump){const y=document.querySelector(".top").offsetHeight;if(scrollY>y)scrollTo(0,y)}
+};
+const go=i=>{open(i,true);try{history.replaceState(null,"","#"+IDS[i])}catch{}};
+sw.addEventListener("click",e=>{const b=e.target.closest("button");if(b)go([...sw.children].indexOf(b))});
+keys(sw,go);
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{const i=IDS.indexOf(b.dataset.go);go(i);sw.children[i].focus({preventScroll:true})}));
+const fromHash=()=>{const i=IDS.indexOf(location.hash.slice(1));if(i>=0)open(i,false)};
+addEventListener("hashchange",fromHash);fromHash();
+
+/* ---------- pop-ups ---------- */
+const tip=$("tip"),tipT=$("tipT"),tipB=$("tipB");
+let cur=null,pinned=false,ptr="mouse";
+const show=el=>{
+ if(cur&&cur!==el)cur.removeAttribute("aria-describedby");
+ cur=el;tipT.textContent=el.dataset.tt;tipB.textContent=el.dataset.tb;
+ tip.style.visibility="hidden";tip.classList.add("on");
+ const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight,m=12;
+ const x=Math.min(Math.max(r.left+r.width/2-w/2,m),innerWidth-w-m);
+ let y=r.bottom+8;if(y+h>innerHeight-m)y=Math.max(m,r.top-h-8);
+ tip.style.left=x+"px";tip.style.top=y+"px";tip.style.visibility="";
+ el.setAttribute("aria-describedby","tip");
+};
+const hide=()=>{if(cur)cur.removeAttribute("aria-describedby");cur=null;pinned=false;tip.classList.remove("on")};
+document.addEventListener("pointerdown",e=>{ptr=e.pointerType||"mouse"},true);
+document.addEventListener("pointerover",e=>{if(e.pointerType==="touch"||pinned)return;const el=e.target.closest(".tt");if(el&&el!==cur)show(el)});
+document.addEventListener("pointerout",e=>{if(e.pointerType==="touch"||pinned||!cur)return;if(!cur.contains(e.relatedTarget))hide()});
+document.addEventListener("focusin",e=>{const el=e.target.closest(".tt");if(el)show(el)});
+document.addEventListener("focusout",e=>{if(!pinned&&cur&&!cur.contains(e.relatedTarget))hide()});
+document.addEventListener("click",e=>{
+ const el=e.target.closest(".tt");
+ if(ptr!=="touch"){if(!el&&cur)hide();return}
+ if(!el){hide();return}
+ if(pinned&&cur===el){hide();return}
+ show(el);pinned=true;
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")hide()});
+let raf=0;
+const follow=()=>{if(!cur||raf)return;raf=requestAnimationFrame(()=>{raf=0;if(!cur)return;if(!document.contains(cur)||!cur.getClientRects().length){hide();return}const r=cur.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)hide();else show(cur)})};
+addEventListener("scroll",follow,{passive:true});
+addEventListener("resize",follow);
+
+/* ---------- Markdown export: every level ---------- */
+addEventListener("claude:export",e=>e.detail.setRows("#ipanel",TREE.flatMap(s=>s[4].flatMap(g=>g[3].map(p=>({"L1":s[0],"L2":g[0],"L3":p[0],"Companies":p[1]}))))));
+}
+</script>
+</body>
+</html>
